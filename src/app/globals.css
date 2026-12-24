@@ -1,26 +1,116 @@
-@import "tailwindcss";
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "./tokens.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--ne-bg);
+  --color-card: var(--ne-card);
+  --color-ink: var(--ne-ink);
+  --color-mute: var(--ne-mute);
+  --color-brand: var(--ne-brand);
+  --color-hair: var(--ne-hair);
+  --font-display: var(--font-outfit), sans-serif;
+  --font-body: var(--font-jakarta), sans-serif;
+  --font-price: var(--font-jetbrains), monospace;
+  --ease-editorial: var(--ne-ease);
+  --default-transition-timing-function: var(--ne-ease);
+  --default-transition-duration: 250ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  scroll-behavior: smooth;
+}
+/* no visible scrollbar; the page still scrolls, and ScrollProgress shows the position */
+html,
+body {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+/* set by CustomCursor once a mouse moves; dialogs keep the native cursor */
+.custom-cursor,
+.custom-cursor * {
+  cursor: none !important;
+}
+.custom-cursor :is(dialog, dialog *) {
+  cursor: auto !important;
+}
+.custom-cursor dialog :is(a, button, a *, button *) {
+  cursor: pointer !important;
+}
+body {
+  background: var(--ne-bg);
+  color: var(--ne-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .price {
+    font-family: var(--font-price);
+    font-variant-numeric: tabular-nums;
+  }
+  .glass {
+    background: color-mix(in srgb, var(--ne-bg) 80%, transparent);
+    backdrop-filter: blur(16px);
+  }
+  /* Hero timer line. Transform only, so it stays on the compositor. */
+  .progress {
+    transform-origin: left;
+    animation: progress linear forwards;
+  }
+  /* Two identical halves, so moving by one half loops without a seam. */
+  .marquee {
+    animation: marquee 120s linear infinite;
+  }
+  /* A printed bill: paper colour with a torn lower edge. */
+  .bill {
+    background: var(--ne-ink);
+    color: var(--ne-bg);
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 8px repeat-x;
+  }
+  .bill :focus-visible {
+    outline-color: var(--ne-bg);
+    outline-offset: -2px;
+  }
+  .marquee:hover {
+    animation-play-state: paused;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+:focus-visible {
+  outline: 2px solid var(--ne-brand);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee { animation: none; }
 }

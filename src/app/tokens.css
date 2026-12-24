@@ -1,0 +1,11 @@
+/* Warm obsidian. The only place colour values live. */
+:root {
+  --ne-bg: #0a0908;
+  --ne-card: #141210;
+  --ne-ink: #f5f2eb;
+  --ne-mute: #9a948a;
+  --ne-brand: #d49a54;
+  --ne-hair: rgb(255 255 255 / 0.08);
+  --ne-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
