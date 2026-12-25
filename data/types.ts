@@ -13,6 +13,8 @@ export type Restaurant = {
   phone?: string;
   /* digits with country code. Without it there is no cart, ordering or table booking. */
   whatsapp?: string;
+  /* true adds delivery to the order message and payment note */
+  delivery?: boolean;
   address?: string[];
   /* days: 0 is Sunday. No times means closed. lastTable is the latest booking the planner offers. */
   hours?: Hours[];

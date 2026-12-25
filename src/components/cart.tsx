@@ -22,7 +22,7 @@ export function Cart() {
     ...(sum ? ["", `Total: ${sum}`] : []),
     "",
     "My name:",
-    "Table number or delivery address:",
+    data.delivery ? "Table number or delivery address:" : "Table number:",
   ].join("\n");
 
   const items = count === 1 ? "1 item" : `${count} items`;
@@ -72,9 +72,11 @@ export function Cart() {
               <ul className="divide-y divide-hair border-y border-hair">
                 {lines.map((l) => (
                   <li key={l.id} className="flex items-center gap-3 py-3">
-                    <span className="relative block size-14 shrink-0 overflow-hidden border border-hair">
-                      {l.img && <Image src={photo(l.img, 160)} alt="" fill sizes="56px" className="object-cover" />}
+                    {l.img && (
+                      <span className="relative block size-14 shrink-0 overflow-hidden border border-hair">
+                        <Image src={photo(l.img, 160)} alt="" fill sizes="56px" className="object-cover" />
                     </span>
+                      )}
                     <VStack as="p" className="min-w-0 flex-1 gap-1">
                       <strong className="display text-base">{l.name}</strong>
                       <span className="price text-sm text-mute">{cost(l)}</span>
@@ -90,7 +92,7 @@ export function Cart() {
               <a href={whatsappUrl(data.whatsapp!, message)} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center bg-ink text-sm font-semibold text-paper transition-opacity hover:opacity-90">
                 Order on WhatsApp
               </a>
-              <p className="text-center text-xs text-mute">Sends your order to the restaurant. Pay there or on delivery</p>
+              <p className="text-center text-xs text-mute">Sends your order to the restaurant. {data.delivery ? "Pay there or on delivery" : "Pay at the restaurant"}</p>
             </>
           )}
         </VStack>

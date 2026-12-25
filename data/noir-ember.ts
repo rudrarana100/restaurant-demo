@@ -8,6 +8,7 @@ const data: Restaurant = {
     description: "Pure vegetarian wood-fired pizza, truffle pasta, single-origin coffee and direct ordering on WhatsApp.",
   },
   whatsapp: "919999999999",
+  delivery: true,
   address: ["12 Lantern Lane, Indiranagar", "Bengaluru 560038"],
   hours: [
     { label: "Tuesday to Friday", days: [2, 3, 4, 5], open: "12:00", close: "23:00", lastTable: "22:00" },
