@@ -62,7 +62,7 @@ function Slides({ slides }: { slides: Slide[] }) {
   const [isHeld, setHeld] = useState(false); // pointer or focus is on the hero controls
   const [isManual, setManual] = useState(false); // the guest has taken over
   const [isCovered, setCovered] = useState(false);
-  const { canOrder, change, count, quantities } = useStore();
+  const { data, canOrder, change, count, quantities } = useStore();
   const reduced = useReduced();
   const dish = slides[index];
   const inOrder = quantities[dish.id] ?? 0;
@@ -164,6 +164,7 @@ function Slides({ slides }: { slides: Slide[] }) {
                 Explore Menu ↓
               </a>
             </HStack>
+            {data.photoNote && <p className="mt-2 text-xs text-ink/80">{data.photoNote}</p>}
             <p className="sr-only" aria-live="polite">
               {inOrder > 0 ? `${inOrder} in your order` : ""}
             </p>

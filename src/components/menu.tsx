@@ -53,7 +53,7 @@ function DishCard({ item }: { item: Item }) {
 }
 
 export function Menu() {
-  const { menu = [], categories = [], menuIntro, cuisine } = useStore().data;
+  const { menu = [], categories = [], menuIntro, cuisine, photoNote } = useStore().data;
   const intro = menuIntro ?? cuisine;
   const [cat, setCat] = useState(categories[0]?.id);
   const top = useRef<HTMLSpanElement>(null);
@@ -83,6 +83,7 @@ export function Menu() {
       <MotionVStack className="mx-auto max-w-5xl gap-3 px-4 pt-16 pb-8 sm:px-8 lg:pt-28" {...reveal}>
         <h2 id="menu-title" className="display text-4xl text-ink sm:text-6xl">The menu</h2>
         {intro && <p className="max-w-[44ch] text-sm leading-relaxed text-mute sm:text-base">{intro}</p>}
+        {photoNote && <p className="text-xs text-mute">{photoNote}</p>}
       </MotionVStack>
 
       <span ref={top} aria-hidden className="block scroll-mt-16" />

@@ -26,6 +26,8 @@ export type Restaurant = {
   menuIntro?: string;
   /* dishes on the hero photos; id points into menu. `focus` keeps the subject in frame on tall screens. */
   hero?: { id: string; line?: string; img: string; focus?: string }[];
+  /* shown with the dish photos, e.g. when they are stock photos */
+  photoNote?: string;
   marquee?: string[];
   craft?: { title: string; img: string; alt: string; paragraphs: string[]; stats: { value: number; unit: string; label: string }[] };
   dough?: { title: string; itemId?: string; stages: { from: number; title: string; text: string }[] };
