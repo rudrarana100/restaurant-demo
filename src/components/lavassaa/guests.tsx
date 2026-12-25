@@ -15,11 +15,11 @@ export function Quotes() {
         <h2 id="quotes-title" className="display type-2"><Words>Two anniversaries</Words></h2>
         <span className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           {google.quotes.map((q) => (
-            <figure key={q.name} className="flex flex-col justify-between gap-8 border-t border-hair pt-8">
+            <figure key={q.when} className="flex flex-col justify-between gap-8 border-t border-hair pt-8">
               <blockquote className="quote display type-2"><Lit>{`“${q.text}”`}</Lit></blockquote>
               <figcaption className="text-sm leading-relaxed">
-                {q.name}
-                <span className="block text-mute">{q.when}</span>
+                {q.when}
+                <span className="block text-mute">Google review</span>
               </figcaption>
             </figure>
           ))}

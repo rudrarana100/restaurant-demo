@@ -44,9 +44,10 @@ export const google = {
     { text: "live music", count: 5 },
     { text: "farmhouse pizza", count: 2 },
   ],
+  /* real reviews, shown without the guests' names */
   quotes: [
-    { name: "Ankita Singh", when: "Anniversary dinner", text: "The vibes are so cozy. The food is top notch. And staff was amazing. They took such good care of us." },
-    { name: "Baljeet Singh", when: "10th wedding anniversary", text: "Had an amazing experience." },
+    { when: "Anniversary dinner", text: "The vibes are so cozy. The food is top notch. And staff was amazing. They took such good care of us." },
+    { when: "10th wedding anniversary", text: "Had an amazing experience." },
   ],
 };
 
