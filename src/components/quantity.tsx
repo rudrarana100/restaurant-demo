@@ -39,16 +39,16 @@ export function Quantity({ id, name }: { id: string; name: string }) {
             type="button"
             onClick={() => press(1)}
             aria-label={`Add ${name} to order`}
-            className="relative flex h-11 w-24 items-center justify-center gap-2 text-sm font-semibold text-ink"
+            className="relative flex h-11 w-24 rounded-(--ne-radius) items-center justify-center gap-2 text-sm font-semibold text-ink"
             {...fade}
           >
-            <motion.span layoutId={frame} layoutDependency={qty} aria-hidden className="absolute inset-0 border border-ink/25 transition-colors hover:border-ink/70" />
+            <motion.span layoutId={frame} layoutDependency={qty} aria-hidden className="absolute inset-0 rounded-(--ne-radius) border border-ink/25 transition-colors hover:border-ink/70" />
             <Plus size={16} strokeWidth={1.5} aria-hidden />
             Add
           </motion.button>
         ) : (
           <MotionHStack key="step" role="group" aria-label={`${name} quantity`} align="center" justify="between" className="relative h-11 w-32" {...fade}>
-            <motion.span layoutId={frame} layoutDependency={qty} aria-hidden className="pointer-events-none absolute inset-0 border border-brand" />
+            <motion.span layoutId={frame} layoutDependency={qty} aria-hidden className="pointer-events-none absolute inset-0 rounded-(--ne-radius) border border-brand" />
             <button type="button" className={step} onClick={() => press(-1)} aria-label={`Remove one ${name}`}>
               <Minus size={16} strokeWidth={1.5} aria-hidden />
             </button>

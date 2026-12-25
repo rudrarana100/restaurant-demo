@@ -6,6 +6,8 @@
   --ne-mute: #9a948a;
   --ne-brand: #d49a54;
   --ne-hair: rgb(255 255 255 / 0.08);
+  /* corners of controls; a restaurant can round them */
+  --ne-radius: 0px;
   --ne-ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }

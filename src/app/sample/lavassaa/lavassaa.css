@@ -1,0 +1,478 @@
+/* Hallmark · v2.0.0 · genre: editorial · theme: custom (by request: the owner's quiet-luxury palette) · redesign: full · job: book · hero: one photograph in layers, the name standing behind the plate (/), low-left head over a photograph (inner pages) · nav: links, centred wordmark, one button · footer: wordmark over columns · type: Ibarra Real Nova Italic for the name and the one main head of a page, Outfit upright for every other head, Plus Jakarta Sans for text · imagery: photographs, dark, natural · signature: the name rising from behind the plate of paneer satay, inside the photograph · posture: committed */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, the photographs are stock until the restaurant sends its own */
+/* Hallmark · waive 38ii · whole headings in italic, never one word · the owner asked for an italic, royal face for the name and a few main heads only */
+
+/* every colour value lives here */
+:root {
+  --lv-obsidian: #121110;
+  --lv-charcoal: #181615;
+  --lv-charcoal-card: #221f1d;
+  --lv-cream: #f4f0e8;
+  --lv-cream-card: #e9e3d7;
+  --lv-ash: #aaa297;
+  --lv-ash-dark: #635c52;
+  --lv-sand: #c4b299;
+  --lv-sand-dark: #76654b;
+}
+
+/* the shared components read these names */
+:root:has([data-site="lavassaa"]) {
+  --ne-bg: var(--lv-obsidian);
+  --ne-card: var(--lv-charcoal);
+  --ne-ink: var(--lv-cream);
+  --ne-mute: var(--lv-ash);
+  --ne-brand: var(--lv-sand);
+  --ne-hair: color-mix(in oklab, var(--lv-cream) 16%, transparent);
+  --ne-radius: 4px;
+}
+/* no scrollbar anywhere on this site; the line under the header shows how far down the page is */
+:root:has([data-site="lavassaa"]),
+:root:has([data-site="lavassaa"]) * {
+  scrollbar-width: none;
+}
+:root:has([data-site="lavassaa"])::-webkit-scrollbar,
+:root:has([data-site="lavassaa"]) *::-webkit-scrollbar {
+  display: none;
+}
+
+/* a block with its own ground */
+[data-site="lavassaa"] [data-tone] {
+  background-color: var(--ne-bg);
+  color: var(--ne-ink);
+}
+/* the library sets its own text colour on these; on a ground of their own they follow it */
+@layer components {
+  [data-site="lavassaa"] [data-tone] :where(h1, h2, h3, p, address, blockquote) {
+    color: inherit;
+  }
+}
+[data-site="lavassaa"] [data-tone="dark"] {
+  --ne-bg: var(--lv-obsidian);
+  --ne-card: var(--lv-charcoal);
+  --ne-ink: var(--lv-cream);
+  --ne-mute: var(--lv-ash);
+  --ne-brand: var(--lv-sand);
+  --ne-hair: color-mix(in oklab, var(--lv-cream) 16%, transparent);
+}
+[data-site="lavassaa"] [data-tone="cream"] {
+  --ne-bg: var(--lv-cream);
+  --ne-card: var(--lv-cream-card);
+  --ne-ink: var(--lv-obsidian);
+  --ne-mute: var(--lv-ash-dark);
+  --ne-brand: var(--lv-sand-dark);
+  --ne-hair: color-mix(in oklab, var(--lv-obsidian) 18%, transparent);
+}
+
+[data-site="lavassaa"] {
+  --font-display: var(--font-outfit-light), sans-serif;
+  --font-price: var(--font-body);
+  --font-family-body: var(--font-body);
+  --font-family-heading: var(--font-display);
+  font-family: var(--font-body);
+}
+[data-site="lavassaa"] .display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  min-width: 0;
+}
+/* the name, and the one main heading of a page. Nothing else is italic. */
+[data-site="lavassaa"] .royal {
+  font-family: var(--font-ibarra), serif;
+  font-style: italic;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+[data-site="lavassaa"] .deva {
+  font-family: var(--font-tiro), serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+/* sizes grow with the screen, starting from the phone */
+[data-site="lavassaa"] .type-1 { font-size: clamp(3.25rem, 2.2rem + 4.6vw, 6.5rem); }
+[data-site="lavassaa"] .type-2 { font-size: clamp(2rem, 1.6rem + 1.8vw, 3.25rem); }
+[data-site="lavassaa"] .type-3 { font-size: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem); line-height: 1.25; letter-spacing: -0.01em; }
+/* dish names */
+[data-site="lavassaa"] .type-4 { font-family: var(--font-display); font-size: 1.125rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+[data-site="lavassaa"] .type-figure { font-size: clamp(6rem, 4rem + 10vw, 12rem); line-height: 0.9; font-variant-numeric: lining-nums tabular-nums; }
+[data-site="lavassaa"] :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--ne-brand);
+  outline-offset: 3px;
+  transition: none;
+}
+
+/* the one filled button, the same on both grounds */
+[data-site="lavassaa"] .fill {
+  background-color: var(--lv-sand);
+  color: var(--lv-obsidian);
+}
+
+/* the floor of a photograph darkens under the words */
+[data-site="lavassaa"] .shade-low {
+  background-image: linear-gradient(to top, color-mix(in oklab, var(--lv-obsidian) 94%, transparent), color-mix(in oklab, var(--lv-obsidian) 42%, transparent) 55%, color-mix(in oklab, var(--lv-obsidian) 58%, transparent));
+}
+
+/* ---- The name: 1cqw is a hundredth of the column, so it always fills the line ---- */
+[data-site="lavassaa"] :is(.hero-name > span, .name-close) { container-type: inline-size; }
+[data-site="lavassaa"] .name {
+  display: block;
+  overflow-y: clip;
+  font-size: 25.2cqw;
+  line-height: 0.86;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+[data-site="lavassaa"] .name > span { display: inline-block; }
+
+/* the photograph is dark enough for the page list at its top */
+[data-site="lavassaa"] .shade-top {
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--lv-obsidian) 80%, transparent), transparent);
+}
+
+/* ---- The hero. --w is the width of the photograph, --cy the height of the plate's middle. ---- */
+[data-site="lavassaa"] .hero {
+  --h: max(100svh, 34rem);
+  --w: min(138vw, max(92svh, 31rem));
+  --cy: calc(var(--h) * 0.48);
+  /* it holds still while the next section slides over it */
+  height: calc(var(--h) + 100svh);
+}
+[data-site="lavassaa"] .hero-pin {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--h)));
+  height: var(--h);
+}
+[data-site="lavassaa"] .over {
+  position: relative;
+  z-index: 1;
+  margin-top: -100svh;
+}
+[data-site="lavassaa"] .hero-art {
+  position: absolute;
+  top: calc(var(--cy) - var(--w) * 0.9225);
+  /* on a phone the plate runs off the right edge */
+  left: max(1.25rem - var(--w) * 0.104, 50% - var(--w) * 0.506);
+  width: var(--w);
+  aspect-ratio: 2 / 3;
+  transform-origin: 50.6% 61.5%;
+  pointer-events: none;
+  will-change: transform;
+}
+/* the mouse shifts the table one way and the name the other */
+[data-site="lavassaa"] .hero-art { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -8px); transition: translate 700ms var(--ne-ease); }
+[data-site="lavassaa"] .hero-name { translate: calc(var(--px, 0) * 14px) 0; transition: translate 700ms var(--ne-ease); }
+[data-site="lavassaa"] .hero-light {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50.6% 61.5%;
+}
+[data-site="lavassaa"] .hero-table {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to bottom, transparent, black 14%, black 74%, transparent 98%);
+}
+[data-site="lavassaa"] .hero-plate {
+  position: absolute;
+  top: 48.25%;
+  left: 10.4375%;
+  width: 80.375%;
+  aspect-ratio: 1286 / 637;
+  /* a background, so a slow connection never shows a broken picture over the name */
+  background: url("/lavassaa/satay-plate.webp") center / 100% 100% no-repeat;
+}
+[data-site="lavassaa"] .hero-name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--h) - var(--cy) + var(--w) * 0.176);
+}
+[data-site="lavassaa"] .hero-copy {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+}
+@media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+  [data-site="lavassaa"] .hero {
+    --w: min(66vw, var(--h) * 1.18);
+    --cy: calc(var(--h) * 0.64);
+  }
+  [data-site="lavassaa"] .hero-art { left: auto; right: -0.5rem; }
+  [data-site="lavassaa"] .hero-table {
+    mask-image: linear-gradient(to bottom, transparent, black 14%, black 90%, transparent), linear-gradient(to right, transparent, black 28%);
+    mask-composite: intersect;
+  }
+}
+
+/* a phone on its side: everything fits the short screen, the name beside the plate's top edge */
+@media (min-width: 40rem) and (max-height: 30rem) and (orientation: landscape) {
+  [data-site="lavassaa"] .hero { --h: max(100svh, 20rem); }
+  [data-site="lavassaa"] .hero-name > span { max-width: 34rem; margin-inline: 0; }
+  [data-site="lavassaa"] .hero-copy { gap: 1rem; padding-bottom: 1.25rem; }
+}
+
+/* ---- A photograph that opens to the whole screen ---- */
+[data-site="lavassaa"] .stage-pin {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+}
+
+[data-site="lavassaa"] .stage-photo { overflow: hidden; border-radius: var(--ne-radius); }
+
+/* ---- The gallery row ---- */
+[data-site="lavassaa"] .strip {
+  /* what is left of the screen once the title and the caption have their room */
+  --tall: clamp(15rem, 100svh - 30rem, 34rem);
+  --slim: min(var(--tall) * 0.75, 72vw);
+  --wide: min(var(--tall) * 1.4, 76vw);
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  /* the first and the last photograph can reach the middle */
+  padding-inline: 50%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  user-select: none;
+}
+[data-site="lavassaa"] .strip[data-dragging] { scroll-snap-type: none; }
+[data-site="lavassaa"] .strip > li {
+  height: var(--tall);
+  width: var(--slim);
+  flex: none;
+  scroll-snap-align: center;
+}
+[data-site="lavassaa"] .strip > .is-wide { width: var(--wide); }
+[data-site="lavassaa"] .strip > li:first-child { margin-inline-start: calc(var(--wide) / -2); }
+[data-site="lavassaa"] .strip > li:last-child { margin-inline-end: calc(var(--slim) / -2); }
+[data-site="lavassaa"] .strip-shot {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--ne-radius);
+}
+
+/* ---- Dishes in a row: swiped on a phone, a grid on a wide screen ---- */
+[data-site="lavassaa"] .rail {
+  display: grid;
+  gap: 1rem;
+}
+@media (max-width: 63.99rem) {
+  [data-site="lavassaa"] .rail {
+    grid-auto-flow: column;
+    grid-auto-columns: min(74%, 22rem);
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  [data-site="lavassaa"] .rail > * { scroll-snap-align: start; }
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  [data-site="lavassaa"] .rail {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+    scroll-padding-inline: 2rem;
+  }
+}
+@media (min-width: 64rem) {
+  [data-site="lavassaa"] .rail { gap: 1.5rem; }
+}
+
+/* the picture on its way to the order */
+[data-site="lavassaa"] .flying {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 9rem;
+  height: 9rem;
+  max-width: none;
+  border-radius: var(--ne-radius);
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* words rise out of their own line; clip is not a scroll container, so the page still drives them */
+[data-site="lavassaa"] .word {
+  display: inline-block;
+  overflow-y: clip;
+  padding-block: 0.12em 0.2em;
+  margin-block: -0.12em -0.2em;
+  vertical-align: top;
+}
+[data-site="lavassaa"] .word > span { display: inline-block; }
+
+[data-site="lavassaa"] .tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* the takeaway page keeps its own order, and a wide menu page shows it beside the dishes.
+   Pages visited earlier stay in the document, hidden by an inline style, so they must not count. */
+[data-site="lavassaa"]:has(main:not([style*="none"]) [data-own-order]) > [aria-label="Your order"] { display: none; }
+@media (min-width: 64rem) {
+  [data-site="lavassaa"]:has(main:not([style*="none"]) [aria-label="Your table"]) > [aria-label="Your order"] { display: none; }
+}
+
+/* ---- Motion: one curve. Everything is in its final place without it. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-site="lavassaa"] dialog[open],
+  [data-site="lavassaa"] .appear {
+    animation: lv-appear 400ms var(--ne-ease);
+  }
+  [data-site="lavassaa"] dialog[open] nav > * {
+    animation: lv-rise 600ms 120ms var(--ne-ease) backwards;
+  }
+
+  /* on arrival: the light comes up on the table, then the name rises from behind the plate */
+  [data-site="lavassaa"] .hero-light { animation: lv-light 1400ms var(--ne-ease) backwards; }
+  [data-site="lavassaa"] .hero .name > span {
+    animation: lv-word 1100ms calc(250ms + var(--i) * 50ms) var(--ne-ease) backwards;
+  }
+  [data-site="lavassaa"] .hero-copy > * { animation: lv-rise 800ms 750ms var(--ne-ease) backwards; }
+  [data-site="lavassaa"] .hero-copy > :last-child { animation-delay: 850ms; }
+  [data-site="lavassaa"] .open-photo img { animation: lv-settle 1800ms var(--ne-ease) backwards; }
+
+  /* Driven by the scroll itself, transform and opacity only, so it never waits for the page's own work. */
+  @supports (animation-timeline: view()) {
+    [data-site="lavassaa"] .hero-art {
+      animation: lv-near linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+    [data-site="lavassaa"] .hero-name {
+      animation: lv-sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
+    [data-site="lavassaa"] .hero-copy {
+      animation: lv-away linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 45svh;
+    }
+    [data-site="lavassaa"] .open-photo {
+      animation: lv-slow linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+
+    [data-site="lavassaa"] .lv-rise {
+      animation: lv-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    [data-site="lavassaa"] .word > span {
+      animation: lv-word linear both;
+      animation-timeline: view();
+      animation-range: cover calc(3% + var(--i) * 2.5%) cover calc(18% + var(--i) * 2.5%);
+    }
+    [data-site="lavassaa"] .name-close .name > span {
+      animation: lv-word linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i) * 6%) entry calc(50% + var(--i) * 6%);
+    }
+    [data-site="lavassaa"] .photo-in img {
+      animation: lv-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    [data-site="lavassaa"] .quote { view-timeline: --quote; }
+    [data-site="lavassaa"] .lit {
+      animation: lv-lit linear both;
+      animation-timeline: --quote;
+      animation-range: cover calc(12% + var(--at) * 34%) cover calc(20% + var(--at) * 34%);
+    }
+
+    [data-site="lavassaa"] .next-photo {
+      animation: lv-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 70%;
+    }
+    [data-site="lavassaa"] .strip-shot {
+      animation: lv-pass linear both;
+      animation-timeline: view(inline);
+    }
+    [data-site="lavassaa"] .bar::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      background-color: var(--lv-sand);
+      transform-origin: left;
+      animation: lv-far linear both;
+      animation-timeline: scroll(root);
+    }
+
+    [data-site="lavassaa"] .stage {
+      height: 190svh;
+      view-timeline: --stage;
+    }
+    [data-site="lavassaa"] .stage-pin {
+      position: sticky;
+      top: 0;
+      min-height: 0;
+    }
+    [data-site="lavassaa"] .stage-photo {
+      animation: lv-stage linear both;
+      animation-timeline: --stage;
+      animation-range: entry 35% contain 45%;
+    }
+    [data-site="lavassaa"] .stage-photo img {
+      animation: lv-settle linear both;
+      animation-timeline: --stage;
+      animation-range: entry 0% contain 100%;
+    }
+    [data-site="lavassaa"] .stage .word > span {
+      animation-timeline: --stage;
+      animation-range: contain calc(8% + var(--i) * 7%) contain calc(32% + var(--i) * 7%);
+    }
+    [data-site="lavassaa"] .stage h2 ~ * {
+      animation: lv-rise linear both;
+      animation-timeline: --stage;
+      animation-range: contain 40% contain 62%;
+    }
+
+    /* a row that swipes sideways is its own scroller, so its pictures stay still in it */
+    @media (max-width: 63.99rem) {
+      [data-site="lavassaa"] .rail .photo-in img { animation: none; }
+      [data-site="lavassaa"] .rail {
+        animation: lv-slide linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+    }
+  }
+
+  /* the first words of a page do not wait for a scroll */
+  [data-site="lavassaa"] .on-load .word > span {
+    animation: lv-word 800ms calc(80ms + var(--i) * 50ms) var(--ne-ease) backwards;
+  }
+  [data-site="lavassaa"] .on-load > h1 ~ * { animation: lv-rise 700ms 350ms var(--ne-ease) backwards; }
+}
+
+@keyframes lv-appear { from { opacity: 0; } }
+@keyframes lv-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes lv-word { from { transform: translateY(115%); } }
+@keyframes lv-light { from { opacity: 0; transform: scale(1.1); } }
+@keyframes lv-settle { from { transform: scale(1.18); } }
+@keyframes lv-near { to { transform: scale(1.1); } }
+@keyframes lv-sink { to { transform: translateY(24%); } }
+@keyframes lv-away { to { opacity: 0; transform: translateY(-24px); } }
+@keyframes lv-slow { to { transform: translateY(18%); } }
+@keyframes lv-slide { from { transform: translateX(18%); } }
+@keyframes lv-lit { from { opacity: 0.25; } }
+@keyframes lv-stage { from { transform: scale(0.8); } }
+@keyframes lv-far { from { transform: scaleX(0); } }
+@keyframes lv-pass {
+  from, to { opacity: 0.35; transform: scale(0.86); }
+  45%, 55% { opacity: 1; transform: none; }
+}

@@ -5,10 +5,13 @@ import { notFound } from "next/navigation";
 import { RestaurantPage } from "@/components/restaurant-page";
 import type { Restaurant } from "../../../../data/types";
 
-/* every data/<slug>.ts is a page, so a new restaurant is just a new file */
+/* restaurants with their own folder next to this one */
+const OWN_SITE = ["lavassaa.ts"];
+
+/* every other data/<slug>.ts is a page, so a new restaurant is just a new file */
 const slugs = () =>
   readdirSync(path.join(process.cwd(), "data"))
-    .filter((file) => file.endsWith(".ts") && file !== "types.ts")
+    .filter((file) => file.endsWith(".ts") && file !== "types.ts" && !OWN_SITE.includes(file))
     .map((file) => file.slice(0, -3));
 
 export const generateStaticParams = () => slugs().map((slug) => ({ slug }));

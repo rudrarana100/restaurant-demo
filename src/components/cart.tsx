@@ -41,7 +41,7 @@ export function Cart() {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="flex min-h-14 w-full max-w-md items-center justify-between gap-4 border border-ink/20 bg-card px-5 text-sm font-semibold text-ink transition-colors hover:border-brand"
+              className="flex min-h-14 w-full max-w-md items-center justify-between gap-4 rounded-(--ne-radius) border border-ink/20 bg-card px-5 text-sm font-semibold text-ink transition-colors hover:border-brand"
             >
               <span>{items}</span>
               <span className="price text-base">{sum}</span>
@@ -55,7 +55,7 @@ export function Cart() {
         <VStack className="mx-auto w-full max-w-xl gap-4 pb-[env(safe-area-inset-bottom)] text-ink">
           <HStack align="center" justify="between">
             <h2 className="display text-3xl">Your order</h2>
-            <button type="button" onClick={() => setCartOpen(false)} aria-label="Close order" className="grid size-11 place-items-center border border-hair transition-colors hover:border-ink/40">
+            <button type="button" onClick={() => setCartOpen(false)} aria-label="Close order" className="grid size-11 place-items-center rounded-(--ne-radius) border border-hair transition-colors hover:border-ink/40">
               <X size={18} strokeWidth={1.5} aria-hidden />
             </button>
           </HStack>
@@ -63,7 +63,7 @@ export function Cart() {
           {count === 0 ? (
             <VStack align="start" className="gap-4 py-8">
               <p className="text-sm text-mute">Your order is empty</p>
-              <a href="#menu" onClick={() => setCartOpen(false)} className="flex min-h-12 items-center bg-ink px-6 text-sm font-semibold text-paper">
+              <a href={data.menuHref ?? "#menu"} onClick={() => setCartOpen(false)} className="flex min-h-12 items-center rounded-(--ne-radius) bg-ink px-6 text-sm font-semibold text-paper">
                 Explore Menu
               </a>
             </VStack>
@@ -73,7 +73,7 @@ export function Cart() {
                 {lines.map((l) => (
                   <li key={l.id} className="flex items-center gap-3 py-3">
                     {l.img && (
-                      <span className="relative block size-14 shrink-0 overflow-hidden border border-hair">
+                      <span className="relative block size-14 shrink-0 overflow-hidden rounded-(--ne-radius) border border-hair">
                         <Image src={photo(l.img, 160)} alt="" fill sizes="56px" className="object-cover" />
                     </span>
                       )}
@@ -89,7 +89,7 @@ export function Cart() {
                 <span className="text-sm text-mute">{sum && "Total"}</span>
                 <output className="price text-2xl">{sum}</output>
               </HStack>
-              <a href={whatsappUrl(data.whatsapp!, message)} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center bg-ink text-sm font-semibold text-paper transition-opacity hover:opacity-90">
+              <a href={whatsappUrl(data.whatsapp!, message)} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center rounded-(--ne-radius) bg-ink text-sm font-semibold text-paper transition-opacity hover:opacity-90">
                 Order on WhatsApp
               </a>
               <p className="text-center text-xs text-mute">Sends your order to the restaurant. {data.delivery ? "Pay there or on delivery" : "Pay at the restaurant"}</p>

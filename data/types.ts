@@ -20,6 +20,8 @@ export type Restaurant = {
   hours?: Hours[];
   maxGuests?: number;
   reviewUrl?: string;
+  /* where an empty order sends the guest. Defaults to the menu section of the same page. */
+  menuHref?: string;
 
   categories?: { id: string; label: string }[];
   menu?: Item[];
