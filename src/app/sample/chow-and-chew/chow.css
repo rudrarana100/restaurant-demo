@@ -1,0 +1,503 @@
+/* Hallmark · checked: 2026-12-25 · genre: editorial (inferred)
+ * layout kept at the owner's request; F8 answered: the scroll motion is the sister sample's own
+ * built: the project · redesign: polish · v2.0.0 */
+
+/* Chow&Chew wears the same design as its sister sample: the quiet-luxury palette, one photograph in layers
+   with the name standing behind the plate, set in a light Newsreader italic there and nowhere else. */
+
+/* every colour value lives here */
+:root {
+  --cc-obsidian: #121110;
+  --cc-charcoal: #181615;
+  --cc-charcoal-card: #221f1d;
+  --cc-cream: #f4f0e8;
+  --cc-cream-card: #e9e3d7;
+  --cc-ash: #aaa297;
+  --cc-ash-dark: #635c52;
+  --cc-sand: #c4b299;
+  --cc-sand-dark: #76654b;
+  --cc-veg: #4fae62;
+}
+
+/* the shared components read these names */
+:root:has([data-site="chow"]) {
+  --ne-bg: var(--cc-obsidian);
+  --ne-card: var(--cc-charcoal);
+  --ne-ink: var(--cc-cream);
+  --ne-mute: var(--cc-ash);
+  --ne-brand: var(--cc-sand);
+  --ne-hair: color-mix(in oklab, var(--cc-cream) 16%, transparent);
+  --ne-radius: 4px;
+}
+/* no scrollbar anywhere on this site; the line under the header shows how far down the page is */
+:root:has([data-site="chow"]),
+:root:has([data-site="chow"]) * {
+  scrollbar-width: none;
+}
+:root:has([data-site="chow"])::-webkit-scrollbar,
+:root:has([data-site="chow"]) *::-webkit-scrollbar {
+  display: none;
+}
+
+/* a block with its own ground */
+[data-site="chow"] [data-tone] {
+  background-color: var(--ne-bg);
+  color: var(--ne-ink);
+}
+/* the library sets its own text colour on these; on a ground of their own they follow it */
+@layer components {
+  [data-site="chow"] [data-tone] :where(h1, h2, h3, p, address, blockquote) {
+    color: inherit;
+  }
+}
+[data-site="chow"] [data-tone="dark"] {
+  --ne-bg: var(--cc-obsidian);
+  --ne-card: var(--cc-charcoal);
+  --ne-ink: var(--cc-cream);
+  --ne-mute: var(--cc-ash);
+  --ne-brand: var(--cc-sand);
+  --ne-hair: color-mix(in oklab, var(--cc-cream) 16%, transparent);
+}
+[data-site="chow"] [data-tone="cream"] {
+  --ne-bg: var(--cc-cream);
+  --ne-card: var(--cc-cream-card);
+  --ne-ink: var(--cc-obsidian);
+  --ne-mute: var(--cc-ash-dark);
+  --ne-brand: var(--cc-sand-dark);
+  --ne-hair: color-mix(in oklab, var(--cc-obsidian) 18%, transparent);
+}
+
+[data-site="chow"] {
+  --font-display: var(--font-outfit), sans-serif;
+  --font-price: var(--font-body);
+  --font-family-body: var(--font-body);
+  --font-family-heading: var(--font-display);
+  font-family: var(--font-body);
+}
+[data-site="chow"] .display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-synthesis: none;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  min-width: 0;
+}
+/* the name in the hero. Nothing else is italic. */
+[data-site="chow"] .royal {
+  font-family: var(--font-newsreader), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+/* sizes grow with the screen, starting from the phone */
+[data-site="chow"] .type-1 { font-size: clamp(2.75rem, 2rem + 3.4vw, 5rem); }
+[data-site="chow"] .type-2 { font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem); }
+[data-site="chow"] .type-3 { font-size: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem); line-height: 1.25; letter-spacing: -0.01em; }
+/* dish names */
+[data-site="chow"] .type-4 { font-family: var(--font-display); font-size: 1.125rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+[data-site="chow"] .type-figure { font-size: clamp(6rem, 4rem + 10vw, 12rem); line-height: 0.9; font-variant-numeric: lining-nums tabular-nums; }
+[data-site="chow"] :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--ne-brand);
+  outline-offset: 3px;
+  transition: none;
+}
+
+/* the one filled button, the same on both grounds */
+[data-site="chow"] .fill {
+  background-color: var(--cc-sand);
+  color: var(--cc-obsidian);
+}
+
+/* the floor of a photograph darkens under the words */
+[data-site="chow"] .shade-low {
+  background-image: linear-gradient(to top, color-mix(in oklab, var(--cc-obsidian) 94%, transparent), color-mix(in oklab, var(--cc-obsidian) 42%, transparent) 55%, color-mix(in oklab, var(--cc-obsidian) 58%, transparent));
+}
+
+/* ---- The name: 1cqw is a hundredth of the column, so it always fills the line ---- */
+[data-site="chow"] :is(.hero-name > span, .name-close) { container-type: inline-size; }
+[data-site="chow"] .name {
+  display: block;
+  overflow-y: clip;
+  /* room above the line for the tall letters, which would otherwise be clipped */
+  padding-top: 0.16em;
+  font-size: 18.4cqw;
+  line-height: 0.86;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+[data-site="chow"] .name > span { display: inline-block; }
+/* the footer's name is Outfit, a little wider than the italic */
+[data-site="chow"] .name-close .name { font-size: 17.8cqw; letter-spacing: -0.03em; line-height: 1; }
+
+/* the photograph is dark enough for the page list at its top */
+[data-site="chow"] .shade-top {
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--cc-obsidian) 80%, transparent), transparent);
+}
+
+/* ---- The hero. --w is the width of the photograph, --cy the height of the plate's middle. ---- */
+[data-site="chow"] .hero {
+  --h: max(100svh, 34rem);
+  --w: min(138vw, max(92svh, 31rem));
+  --cy: calc(var(--h) * 0.48);
+  /* how far the foot of the name stands above that: just behind the rim */
+  --foot: 0.168;
+  /* it holds still while the next section slides over it */
+  height: calc(var(--h) + 100svh);
+}
+[data-site="chow"] .hero-pin {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--h)));
+  height: var(--h);
+}
+[data-site="chow"] .over {
+  position: relative;
+  z-index: 1;
+  margin-top: -100svh;
+}
+[data-site="chow"] .hero-art {
+  position: absolute;
+  top: calc(var(--cy) - var(--w) * 0.9225);
+  /* on a phone the plate runs off the right edge */
+  left: max(1.25rem - var(--w) * 0.104, 50% - var(--w) * 0.506);
+  width: var(--w);
+  aspect-ratio: 2 / 3;
+  transform-origin: 50.6% 61.5%;
+  pointer-events: none;
+  will-change: transform;
+}
+/* the mouse shifts the table one way and the name the other */
+[data-site="chow"] .hero-art { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -8px); transition: translate 700ms var(--ne-ease); }
+[data-site="chow"] .hero-name { translate: calc(var(--px, 0) * 14px) 0; transition: translate 700ms var(--ne-ease); }
+[data-site="chow"] .hero-light {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50.6% 61.5%;
+}
+[data-site="chow"] .hero-table {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to bottom, transparent, black 14%, black 74%, transparent 98%);
+}
+[data-site="chow"] .hero-plate {
+  position: absolute;
+  top: 48.25%;
+  left: 10.4375%;
+  width: 80.375%;
+  aspect-ratio: 1286 / 637;
+  /* a background, so a slow connection never shows a broken picture over the name */
+  background: url("/chow-and-chew/hero-plate.webp") center / 100% 100% no-repeat;
+}
+[data-site="chow"] .hero-name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--h) - var(--cy) + var(--w) * var(--foot));
+}
+[data-site="chow"] .hero-copy {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+}
+@media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+  [data-site="chow"] .hero {
+    --w: min(66vw, var(--h) * 1.18);
+    --cy: calc(var(--h) * 0.64);
+    --foot: 0.15;
+  }
+  [data-site="chow"] .hero-art { left: auto; right: -0.5rem; }
+  [data-site="chow"] .hero-table {
+    mask-image: linear-gradient(to bottom, transparent, black 14%, black 90%, transparent), linear-gradient(to right, transparent, black 28%);
+    mask-composite: intersect;
+  }
+}
+
+/* a phone on its side: everything fits the short screen, the name beside the plate's top edge */
+@media (min-width: 40rem) and (max-height: 30rem) and (orientation: landscape) {
+  [data-site="chow"] .hero { --h: max(100svh, 20rem); }
+  [data-site="chow"] .hero-name > span { max-width: 34rem; margin-inline: 0; }
+  [data-site="chow"] .hero-copy { gap: 1rem; padding-bottom: 1.25rem; }
+}
+
+/* ---- A photograph that opens to the whole screen ---- */
+[data-site="chow"] .stage-pin {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+}
+
+[data-site="chow"] .stage-photo { overflow: hidden; border-radius: var(--ne-radius); }
+
+/* ---- The gallery row ---- */
+[data-site="chow"] .strip {
+  /* what is left of the screen once the title and the caption have their room */
+  --tall: clamp(15rem, 100svh - 30rem, 34rem);
+  --slim: min(var(--tall) * 0.75, 72vw);
+  --wide: min(var(--tall) * 1.4, 76vw);
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  /* the first and the last photograph can reach the middle */
+  padding-inline: 50%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  user-select: none;
+}
+[data-site="chow"] .strip[data-dragging] { scroll-snap-type: none; }
+[data-site="chow"] .strip > li {
+  height: var(--tall);
+  width: var(--slim);
+  flex: none;
+  scroll-snap-align: center;
+}
+[data-site="chow"] .strip > .is-wide { width: var(--wide); }
+[data-site="chow"] .strip > li:first-child { margin-inline-start: calc(var(--wide) / -2); }
+[data-site="chow"] .strip > li:last-child { margin-inline-end: calc(var(--slim) / -2); }
+[data-site="chow"] .strip-shot {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--ne-radius);
+}
+
+/* ---- Dishes in a row: swiped on a phone, a grid on a wide screen ---- */
+[data-site="chow"] .rail {
+  display: grid;
+  gap: 1rem;
+}
+@media (max-width: 63.99rem) {
+  [data-site="chow"] .rail {
+    grid-auto-flow: column;
+    grid-auto-columns: min(74%, 22rem);
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  [data-site="chow"] .rail > * { scroll-snap-align: start; }
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  [data-site="chow"] .rail {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+    scroll-padding-inline: 2rem;
+  }
+}
+@media (min-width: 64rem) {
+  [data-site="chow"] .rail { gap: 1.5rem; }
+}
+
+/* ---- A dish's prices and its order control: one line, or two in a narrow card ---- */
+[data-site="chow"] .sizes { container-type: inline-size; }
+[data-site="chow"] .sizes-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+@container (max-width: 15rem) {
+  [data-site="chow"] .sizes-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  [data-site="chow"] .sizes-row > :last-child { justify-content: flex-start; }
+}
+
+/* the picture on its way to the order */
+[data-site="chow"] .flying {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 9rem;
+  height: 9rem;
+  max-width: none;
+  border-radius: var(--ne-radius);
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* words rise out of their own line; clip is not a scroll container, so the page still drives them */
+[data-site="chow"] .word {
+  display: inline-block;
+  overflow-y: clip;
+  padding-block: 0.12em 0.2em;
+  margin-block: -0.12em -0.2em;
+  vertical-align: top;
+}
+[data-site="chow"] .word > span { display: inline-block; }
+
+[data-site="chow"] .tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* the takeaway page keeps its own order, and a wide menu page shows it beside the dishes.
+   Pages visited earlier stay in the document, hidden by an inline style, so they must not count. */
+[data-site="chow"]:has(main:not([style*="none"]) [data-own-order]) > [aria-label="Order list"] { display: none; }
+@media (min-width: 64rem) {
+  [data-site="chow"]:has(main:not([style*="none"]) [aria-label="Your order"]) > [aria-label="Order list"] { display: none; }
+}
+
+/* ---- Motion: one curve. Everything is in its final place without it. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-site="chow"] dialog[open],
+  [data-site="chow"] .appear {
+    animation: cc-appear 400ms var(--ne-ease);
+  }
+  [data-site="chow"] dialog[open] nav > * {
+    animation: cc-rise 600ms 120ms var(--ne-ease) backwards;
+  }
+
+  /* on arrival: the light comes up on the table, then the name rises from behind the plate */
+  [data-site="chow"] .hero-light { animation: cc-light 1400ms var(--ne-ease) backwards; }
+  [data-site="chow"] .hero .name > span {
+    animation: cc-word 1100ms calc(250ms + var(--i) * 50ms) var(--ne-ease) backwards;
+  }
+  [data-site="chow"] .hero-copy > * { animation: cc-rise 800ms 750ms var(--ne-ease) backwards; }
+  [data-site="chow"] .hero-copy > :last-child { animation-delay: 850ms; }
+  [data-site="chow"] .open-photo img { animation: cc-settle 1800ms var(--ne-ease) backwards; }
+
+  /* Driven by the scroll itself, transform and opacity only, so it never waits for the page's own work. */
+  @supports (animation-timeline: view()) {
+    [data-site="chow"] .hero-art {
+      animation: cc-near linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+    [data-site="chow"] .hero-name {
+      animation: cc-sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
+    [data-site="chow"] .hero-copy {
+      animation: cc-away linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 45svh;
+    }
+    [data-site="chow"] .open-photo {
+      animation: cc-slow linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+
+    [data-site="chow"] .cc-rise {
+      animation: cc-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    [data-site="chow"] .word > span {
+      animation: cc-word linear both;
+      animation-timeline: view();
+      animation-range: cover calc(3% + var(--i) * 2.5%) cover calc(18% + var(--i) * 2.5%);
+    }
+    [data-site="chow"] .name-close .name > span {
+      animation: cc-word linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i) * 6%) entry calc(50% + var(--i) * 6%);
+    }
+    [data-site="chow"] .photo-in img {
+      animation: cc-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    [data-site="chow"] .quote { view-timeline: --quote; }
+    [data-site="chow"] .lit {
+      animation: cc-lit linear both;
+      animation-timeline: --quote;
+      animation-range: cover calc(12% + var(--at) * 34%) cover calc(20% + var(--at) * 34%);
+    }
+
+    [data-site="chow"] .next-photo {
+      animation: cc-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 70%;
+    }
+    [data-site="chow"] .strip-shot {
+      animation: cc-pass linear both;
+      animation-timeline: view(inline);
+    }
+    [data-site="chow"] .bar::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      background-color: var(--cc-sand);
+      transform-origin: left;
+      animation: cc-far linear both;
+      animation-timeline: scroll(root);
+    }
+
+    [data-site="chow"] .stage {
+      height: 190svh;
+      view-timeline: --stage;
+    }
+    [data-site="chow"] .stage-pin {
+      position: sticky;
+      top: 0;
+      min-height: 0;
+    }
+    [data-site="chow"] .stage-photo {
+      animation: cc-stage linear both;
+      animation-timeline: --stage;
+      animation-range: entry 35% contain 45%;
+    }
+    [data-site="chow"] .stage-photo img {
+      animation: cc-settle linear both;
+      animation-timeline: --stage;
+      animation-range: entry 0% contain 100%;
+    }
+    [data-site="chow"] .stage .word > span {
+      animation-timeline: --stage;
+      animation-range: contain calc(8% + var(--i) * 7%) contain calc(32% + var(--i) * 7%);
+    }
+    [data-site="chow"] .stage h2 ~ * {
+      animation: cc-rise linear both;
+      animation-timeline: --stage;
+      animation-range: contain 40% contain 62%;
+    }
+
+    /* a row that swipes sideways is its own scroller, so its pictures stay still in it */
+    @media (max-width: 63.99rem) {
+      [data-site="chow"] .rail .photo-in img { animation: none; }
+      [data-site="chow"] .rail {
+        animation: cc-slide linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+    }
+  }
+
+  /* the first words of a page do not wait for a scroll */
+  [data-site="chow"] .on-load .word > span {
+    animation: cc-word 800ms calc(80ms + var(--i) * 50ms) var(--ne-ease) backwards;
+  }
+  [data-site="chow"] .on-load > h1 ~ * { animation: cc-rise 700ms 350ms var(--ne-ease) backwards; }
+}
+
+@keyframes cc-appear { from { opacity: 0; } }
+@keyframes cc-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes cc-word { from { transform: translateY(115%); } }
+@keyframes cc-light { from { opacity: 0; transform: scale(1.1); } }
+@keyframes cc-settle { from { transform: scale(1.18); } }
+@keyframes cc-near { to { transform: scale(1.1); } }
+@keyframes cc-sink { to { transform: translateY(24%); } }
+@keyframes cc-away { to { opacity: 0; transform: translateY(-24px); } }
+@keyframes cc-slow { to { transform: translateY(18%); } }
+@keyframes cc-slide { from { transform: translateX(18%); } }
+@keyframes cc-lit { from { opacity: 0.25; } }
+@keyframes cc-stage { from { transform: scale(0.8); } }
+@keyframes cc-far { from { transform: scaleX(0); } }
+@keyframes cc-pass {
+  from, to { opacity: 0.35; transform: scale(0.86); }
+  45%, 55% { opacity: 1; transform: none; }
+}

@@ -6,7 +6,7 @@ import { RestaurantPage } from "@/components/restaurant-page";
 import type { Restaurant } from "../../../../data/types";
 
 /* restaurants with their own folder next to this one */
-const OWN_SITE = ["lavassaa.ts"];
+const OWN_SITE = ["lavassaa.ts", "chow-and-chew.ts"];
 
 /* every other data/<slug>.ts is a page, so a new restaurant is just a new file */
 const slugs = () =>
