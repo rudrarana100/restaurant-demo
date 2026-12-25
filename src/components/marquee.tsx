@@ -1,14 +1,18 @@
-import { HStack } from "@astryxdesign/core/Stack";
-import { MARQUEE } from "@/lib/site";
+"use client";
 
-/* Each half holds the line three times, so it outruns very wide screens. */
-const half = Array.from({ length: 3 }, () => MARQUEE).flat();
+import { HStack } from "@astryxdesign/core/Stack";
+import { useStore } from "./providers";
 
 export function Marquee() {
+  const lines = useStore().data.marquee;
+  if (!lines?.length) return null;
+  /* Each half repeats the lines to at least fifteen, so it outruns very wide screens. */
+  const half = Array.from({ length: Math.ceil(15 / lines.length) }, () => lines).flat();
+
   return (
     <section aria-label="House standards" className="overflow-hidden border-b border-hair py-5 sm:py-6">
       <ul className="sr-only">
-        {MARQUEE.map((line) => (
+        {lines.map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ul>

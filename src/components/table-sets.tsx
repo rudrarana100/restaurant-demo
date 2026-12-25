@@ -5,21 +5,38 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Grid } from "@astryxdesign/core/Grid";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
-import { SETS, SITE, inr, photo } from "@/lib/site";
+import { inr, photo } from "@/lib/site";
+import type { Item } from "../../data/types";
 import { reveal, transition } from "@/lib/motion";
 import { useStore } from "./providers";
 
 const MotionGrid = motion.create(Grid);
-type Line = (typeof SETS)[number]["lines"][number];
+type Line = { item: Item & { price: number }; qty: number };
+type Set = { id: string; name: string; guests: string; lines: Line[] };
 const sum = (lines: Line[]) => lines.reduce((n, l) => n + l.item.price * l.qty, 0);
 
+/* Ready-made orders. Prices come from the menu, so they never drift. */
 export function TableSets() {
+  const { data, canOrder } = useStore();
+  const sets = (data.sets ?? [])
+    .map((s) => ({
+      ...s,
+      lines: s.items.flatMap(([id, qty]) => {
+        const item = data.menu?.find((m) => m.id === id);
+        return item?.price === undefined ? [] : [{ item: { ...item, price: item.price }, qty }];
+      }),
+    }))
+    .filter((s) => s.lines.length > 0);
+  return canOrder && sets.length ? <Picker sets={sets} wordmark={data.wordmark ?? data.name} /> : null;
+}
+
+function Picker({ sets, wordmark }: { sets: Set[]; wordmark: string }) {
   const { change } = useStore();
-  const [setId, setSetId] = useState(SETS[1].id);
+  const [setId, setSetId] = useState((sets[1] ?? sets[0]).id);
   const [crossed, setCrossed] = useState<string[]>([]);
   const [isAdded, setAdded] = useState(false);
 
-  const set = SETS.find((s) => s.id === setId)!;
+  const set = sets.find((s) => s.id === setId)!;
   const kept = set.lines.filter((l) => !crossed.includes(l.item.id));
 
   useEffect(() => {
@@ -53,7 +70,7 @@ export function TableSets() {
 
           <fieldset className="border-t border-hair">
             <legend className="sr-only">Choose a table order</legend>
-            {SETS.map((s) => {
+            {sets.map((s) => {
               const isOn = s.id === setId;
               return (
                 <label key={s.id} className="group relative flex min-h-18 cursor-pointer items-center justify-between gap-4 border-b border-hair has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-brand">
@@ -82,7 +99,7 @@ export function TableSets() {
                         animate={{ opacity: crossed.includes(line.item.id) ? 0.2 : 1 }}
                         exit={{ opacity: 0 }}
                       >
-                        <Image src={photo(line.item.img, 320)} alt="" fill sizes="120px" className="object-cover" />
+                        {line.item.img && <Image src={photo(line.item.img, 320)} alt="" fill sizes="120px" className="object-cover" />}
                       </motion.span>
                     )}
                   </AnimatePresence>
@@ -94,7 +111,7 @@ export function TableSets() {
 
         <VStack className="bill w-full max-w-md gap-6 self-start justify-self-center px-6 pt-8 pb-10 sm:px-8 lg:col-span-5 lg:justify-self-end">
           <HStack justify="between" className="items-baseline gap-4">
-            <span className="display text-lg">{SITE.wordmark}</span>
+            <span className="display text-lg">{wordmark}</span>
             <span className="price text-xs">{set.guests}</span>
           </HStack>
           <ul className="min-h-72 border-y border-dashed border-paper/40 py-2">

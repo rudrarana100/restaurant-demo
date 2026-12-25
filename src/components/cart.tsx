@@ -5,19 +5,21 @@ import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { BottomSheet } from "@astryxdesign/core/BottomSheet";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
-import { SITE, inr, photo, whatsappUrl } from "@/lib/site";
+import { inr, photo, whatsappUrl } from "@/lib/site";
 import { Quantity } from "./quantity";
 import { useStore } from "./providers";
 
 export function Cart() {
-  const { lines, count, total, isCartOpen, setCartOpen } = useStore();
+  const { data, canOrder, lines, count, total, isCartOpen, setCartOpen } = useStore();
+  if (!canOrder) return null;
+  const sum = total === undefined ? "" : inr(total);
+  const cost = (l: (typeof lines)[number]) => (l.price === undefined ? "" : inr(l.qty * l.price));
 
   const message = [
-    `Hello ${SITE.name}, I would like to order:`,
+    `Hello ${data.name}, I would like to order:`,
     "",
-    ...lines.map((l) => `${l.qty} x ${l.name} (${inr(l.qty * l.price)})`),
-    "",
-    `Total: ${inr(total)}`,
+    ...lines.map((l) => `${l.qty} x ${l.name}${cost(l) && ` (${cost(l)})`}`),
+    ...(sum ? ["", `Total: ${sum}`] : []),
     "",
     "My name:",
     "Table number or delivery address:",
@@ -42,7 +44,7 @@ export function Cart() {
               className="flex min-h-14 w-full max-w-md items-center justify-between gap-4 border border-ink/20 bg-card px-5 text-sm font-semibold text-ink transition-colors hover:border-brand"
             >
               <span>{items}</span>
-              <span className="price text-base">{inr(total)}</span>
+              <span className="price text-base">{sum}</span>
               <span className="text-brand">View order</span>
             </button>
           </motion.aside>
@@ -71,21 +73,21 @@ export function Cart() {
                 {lines.map((l) => (
                   <li key={l.id} className="flex items-center gap-3 py-3">
                     <span className="relative block size-14 shrink-0 overflow-hidden border border-hair">
-                      <Image src={photo(l.img, 160)} alt="" fill sizes="56px" className="object-cover" />
+                      {l.img && <Image src={photo(l.img, 160)} alt="" fill sizes="56px" className="object-cover" />}
                     </span>
                     <VStack as="p" className="min-w-0 flex-1 gap-1">
                       <strong className="display text-base">{l.name}</strong>
-                      <span className="price text-sm text-mute">{inr(l.qty * l.price)}</span>
+                      <span className="price text-sm text-mute">{cost(l)}</span>
                     </VStack>
                     <Quantity id={l.id} name={l.name} />
                   </li>
                 ))}
               </ul>
               <HStack align="center" justify="between">
-                <span className="text-sm text-mute">Total</span>
-                <output className="price text-2xl">{inr(total)}</output>
+                <span className="text-sm text-mute">{sum && "Total"}</span>
+                <output className="price text-2xl">{sum}</output>
               </HStack>
-              <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center bg-ink text-sm font-semibold text-paper transition-opacity hover:opacity-90">
+              <a href={whatsappUrl(data.whatsapp!, message)} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center bg-ink text-sm font-semibold text-paper transition-opacity hover:opacity-90">
                 Order on WhatsApp
               </a>
               <p className="text-center text-xs text-mute">Sends your order to the restaurant. Pay there or on delivery</p>

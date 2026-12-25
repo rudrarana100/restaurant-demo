@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
-import { SITE, whatsappUrl } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 import { bookingDays, useMinute } from "@/lib/hours";
 import { Magnetic } from "./magnetic";
+import { useStore } from "./providers";
 
 const chip =
   "relative grid min-h-11 cursor-pointer place-items-center border text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand has-disabled:cursor-default has-disabled:border-hair has-disabled:text-mute/50";
@@ -14,8 +15,9 @@ const step = "grid size-11 place-items-center text-ink transition-opacity active
 
 /* Writes the booking message. Nothing is confirmed here: the restaurant answers on WhatsApp. */
 export function Reserve() {
+  const { name, whatsapp = "", hours = [], maxGuests = 12 } = useStore().data;
   const minute = useMinute();
-  const days = minute === null ? [] : bookingDays(minute);
+  const days = minute === null ? [] : bookingDays(hours, minute);
   const [dayKey, setDayKey] = useState("");
   const [picked, setPicked] = useState("20:00");
   const [guests, setGuests] = useState(2);
@@ -25,7 +27,7 @@ export function Reserve() {
   const time = day && (day.times.includes(picked) ? picked : day.times[day.times.length - 1]);
 
   const people = guests === 1 ? "1 guest" : `${guests} guests`;
-  const message = `Hello ${SITE.name}, I would like to reserve a table.\n\nDay: ${day?.full ?? ""}\nTime: ${time ?? ""}\nGuests: ${guests}\nName:`;
+  const message = `Hello ${name}, I would like to reserve a table.\n\nDay: ${day?.full ?? ""}\nTime: ${time ?? ""}\nGuests: ${guests}\nName:`;
 
   return (
     <VStack className="w-full gap-6">
@@ -61,7 +63,7 @@ export function Reserve() {
             <Minus size={16} strokeWidth={1.5} aria-hidden />
           </button>
           <output className="price w-8 text-center text-base text-ink">{guests}</output>
-          <button type="button" className={step} disabled={guests >= SITE.maxGuests} onClick={() => setGuests(guests + 1)} aria-label="One guest more">
+          <button type="button" className={step} disabled={guests >= maxGuests} onClick={() => setGuests(guests + 1)} aria-label="One guest more">
             <Plus size={16} strokeWidth={1.5} aria-hidden />
           </button>
         </HStack>
@@ -70,7 +72,7 @@ export function Reserve() {
       <VStack className="gap-3">
         <p className="min-h-6 text-base text-ink">{day && `${day.full} at ${time}, ${people}`}</p>
         <Magnetic className="sm:self-start">
-          <a className="flex min-h-12 items-center justify-center bg-ink px-6 text-sm font-semibold text-paper transition-opacity hover:opacity-90" target="_blank" rel="noopener noreferrer" href={whatsappUrl(message)}>
+          <a className="flex min-h-12 items-center justify-center bg-ink px-6 text-sm font-semibold text-paper transition-opacity hover:opacity-90" target="_blank" rel="noopener noreferrer" href={whatsappUrl(whatsapp, message)}>
             Reserve a Table on WhatsApp
           </a>
         </Magnetic>

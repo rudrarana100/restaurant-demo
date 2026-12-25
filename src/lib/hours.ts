@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { SITE } from "./site";
+import type { Hours } from "../../data/types";
 
 /* All times are Bengaluru time, wherever the guest is. */
 const IST_MINUTES = 330;
@@ -17,7 +17,9 @@ const subscribe = (notify: () => void) => {
 export const useMinute = () => useSyncExternalStore(subscribe, () => Math.floor(Date.now() / 60_000), () => null);
 
 const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
-const hoursOn = (weekday: number) => SITE.hours.find((h) => h.days.includes(weekday));
+const hoursOn = (all: Hours[], weekday: number) => all.find((h) => h.days.includes(weekday));
+/* a closing time at or before opening means past midnight */
+const closesAt = (open: string, close: string) => toMinutes(close) + (toMinutes(close) <= toMinutes(open) ? 1440 : 0);
 
 function local(minute: number, plusDays = 0) {
   const date = new Date((minute + IST_MINUTES + plusDays * 1440) * 60_000);
@@ -27,10 +29,10 @@ function local(minute: number, plusDays = 0) {
 export type BookingDay = { key: string; short: string; day: number; full: string; times: string[] };
 
 /* The next seven days with the times that can still be booked. */
-export function bookingDays(minute: number): BookingDay[] {
+export function bookingDays(all: Hours[], minute: number): BookingDay[] {
   return Array.from({ length: 7 }, (_, i) => {
     const d = local(minute, i);
-    const hours = hoursOn(d.weekday);
+    const hours = hoursOn(all, d.weekday);
     const times: string[] = [];
     if (hours?.open && hours.lastTable) {
       for (let t = toMinutes(hours.open); t <= toMinutes(hours.lastTable); t += 60) {
@@ -47,17 +49,17 @@ export function bookingDays(minute: number): BookingDay[] {
   });
 }
 
-export function openStatus(minute: number) {
+export function openStatus(all: Hours[], minute: number) {
   const now = local(minute);
-  const today = hoursOn(now.weekday);
-  if (today?.open && today.close && now.minutes < toMinutes(today.close)) {
+  const today = hoursOn(all, now.weekday);
+  if (today?.open && today.close && now.minutes < closesAt(today.open, today.close)) {
     return now.minutes >= toMinutes(today.open)
       ? { isOpen: true, label: `Open now, until ${today.close}`, weekday: now.weekday }
       : { isOpen: false, label: `Closed now, opens at ${today.open}`, weekday: now.weekday };
   }
   for (let i = 1; i <= 7; i++) {
     const next = local(minute, i);
-    const hours = hoursOn(next.weekday);
+    const hours = hoursOn(all, next.weekday);
     if (hours?.open) return { isOpen: false, label: `Closed now, opens ${DAYS[next.weekday]} at ${hours.open}`, weekday: now.weekday };
   }
   return { isOpen: false, label: "Closed", weekday: now.weekday };

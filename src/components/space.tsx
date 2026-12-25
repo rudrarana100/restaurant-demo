@@ -6,7 +6,9 @@ import { motion } from "motion/react";
 import { Grid } from "@astryxdesign/core/Grid";
 import { Lightbox } from "@astryxdesign/core/Lightbox";
 import { VStack } from "@astryxdesign/core/Stack";
-import { GALLERY, photo } from "@/lib/site";
+import { photo } from "@/lib/site";
+import type { Restaurant } from "../../data/types";
+import { useStore } from "./providers";
 import { reveal } from "@/lib/motion";
 import { useSpotlight } from "./spotlight";
 
@@ -15,7 +17,7 @@ const MotionVStack = motion.create(VStack);
 /* one wide room, two details stacked beside it (side by side on phones) */
 const PLACE = ["col-span-2 aspect-4/3 lg:col-span-8 lg:row-span-2 lg:aspect-auto", "aspect-square lg:col-span-4 lg:aspect-3/2", "aspect-square lg:col-span-4 lg:aspect-3/2"];
 
-function Photo({ shot, place, isLarge, onOpen }: { shot: (typeof GALLERY)[number]; place: string; isLarge: boolean; onOpen: () => void }) {
+function Photo({ shot, place, isLarge, onOpen }: { shot: NonNullable<Restaurant["gallery"]>["photos"][number]; place: string; isLarge: boolean; onOpen: () => void }) {
   const { track, light } = useSpotlight();
   return (
     <button
@@ -41,15 +43,20 @@ function Photo({ shot, place, isLarge, onOpen }: { shot: (typeof GALLERY)[number
 }
 
 export function Space() {
+  const { gallery } = useStore().data;
+  return gallery?.photos.length ? <Room gallery={gallery} /> : null;
+}
+
+function Room({ gallery }: { gallery: NonNullable<Restaurant["gallery"]> }) {
   const [index, setIndex] = useState(0);
   const [isOpen, setOpen] = useState(false);
 
   return (
     <section id="space" aria-labelledby="space-title" className="scroll-mt-16 border-t border-hair">
       <MotionVStack className="mx-auto max-w-7xl gap-8 px-4 py-16 sm:px-8 lg:gap-12 lg:py-28" {...reveal}>
-        <h2 id="space-title" className="display max-w-[16ch] text-4xl text-ink sm:text-6xl">Low light, warm oven, long tables</h2>
+        <h2 id="space-title" className="display max-w-[16ch] text-4xl text-ink sm:text-6xl">{gallery.title}</h2>
         <Grid className="grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12">
-          {GALLERY.map((shot, i) => (
+          {gallery.photos.map((shot, i) => (
             <Photo
               key={shot.img}
               shot={shot}
@@ -68,7 +75,7 @@ export function Space() {
         onOpenChange={setOpen}
         index={index}
         onIndexChange={setIndex}
-        media={GALLERY.map((g) => ({ src: photo(g.img, 2000), alt: g.alt, caption: g.caption }))}
+        media={gallery.photos.map((g) => ({ src: photo(g.img, 2000), alt: g.alt, caption: g.caption }))}
       />
     </section>
   );

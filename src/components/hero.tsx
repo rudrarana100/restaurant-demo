@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
-import { HERO, inr, photo } from "@/lib/site";
+import { inr, photo } from "@/lib/site";
+import type { Item, Restaurant } from "../../data/types";
 import { HERO_HOLD_SECONDS, transition } from "@/lib/motion";
 import { useReduced } from "@/lib/use-media";
 import { Magnetic } from "./magnetic";
@@ -17,14 +18,53 @@ const subscribeResize = (notify: () => void) => {
   return () => window.removeEventListener("resize", notify);
 };
 
+type Slide = NonNullable<Restaurant["hero"]>[number] & { item: Item };
+
 export function Hero() {
+  const { data } = useStore();
+  const slides = (data.hero ?? []).flatMap((h) => {
+    const item = data.menu?.find((m) => m.id === h.id);
+    return item ? [{ ...h, item }] : [];
+  });
+  return slides.length ? <Slides slides={slides} /> : <Title />;
+}
+
+/* for a restaurant with no dish photos yet */
+function Title() {
+  const { name, cuisine, address = [], phone, menu } = useStore().data;
+  return (
+    <VStack as="section" id="top" aria-label={name} className="mx-auto w-full max-w-7xl gap-6 px-4 pt-32 pb-16 sm:px-8 lg:pt-48 lg:pb-28">
+      <h1 className="display text-[2.5rem] text-ink sm:text-6xl xl:text-7xl">{name}</h1>
+      {(cuisine || address.length > 0) && (
+        <VStack className="gap-2">
+          {cuisine && <p className="text-base leading-relaxed text-ink/80">{cuisine}</p>}
+          {address.length > 0 && <p className="max-w-[46ch] text-sm leading-relaxed text-mute sm:text-base">{address.join(", ")}</p>}
+        </VStack>
+      )}
+      <HStack align="center" wrap="wrap" className="gap-x-5 gap-y-2">
+        {phone && (
+          <a href={`tel:${phone.replaceAll(" ", "")}`} className="flex min-h-12 items-center bg-ink px-6 text-sm font-semibold text-paper transition-opacity hover:opacity-90">
+            Call Us
+          </a>
+        )}
+        {Boolean(menu?.length) && (
+          <a href="#menu" className="flex min-h-11 items-center text-sm font-medium text-ink/80 transition-colors hover:text-ink">
+            Explore Menu ↓
+          </a>
+        )}
+      </HStack>
+    </VStack>
+  );
+}
+
+function Slides({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
   const [isHeld, setHeld] = useState(false); // pointer or focus is on the hero controls
   const [isManual, setManual] = useState(false); // the guest has taken over
   const [isCovered, setCovered] = useState(false);
-  const { change, count, quantities } = useStore();
+  const { canOrder, change, count, quantities } = useStore();
   const reduced = useReduced();
-  const dish = HERO[index];
+  const dish = slides[index];
   const inOrder = quantities[dish.id] ?? 0;
 
   const viewport = useSyncExternalStore(subscribeResize, () => window.innerHeight, () => 900);
@@ -50,7 +90,7 @@ export function Hero() {
       const dx = e.changedTouches[0].clientX - touch.current.x;
       const dy = e.changedTouches[0].clientY - touch.current.y;
       touch.current = null;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) select((index + (dx < 0 ? 1 : -1) + HERO.length) % HERO.length);
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) select((index + (dx < 0 ? 1 : -1) + slides.length) % slides.length);
     },
   };
   const hold = {
@@ -70,7 +110,7 @@ export function Hero() {
       {...swipe}
     >
       <motion.figure aria-hidden className="absolute inset-0" style={{ scale, y }}>
-        {HERO.map((d, i) => (
+        {slides.map((d, i) => (
           <motion.span
             key={d.id}
             className="absolute inset-0 block"
@@ -102,12 +142,12 @@ export function Hero() {
                 transition={transition.fast}
               >
                 <h1 className="display text-[2.5rem] text-ink sm:text-6xl xl:text-7xl">{dish.item.name}</h1>
-                <p className="max-w-[46ch] text-sm leading-relaxed text-ink/80 sm:text-base">{dish.line}</p>
+                {dish.line && <p className="max-w-[46ch] text-sm leading-relaxed text-ink/80 sm:text-base">{dish.line}</p>}
               </MotionVStack>
             </AnimatePresence>
             <HStack align="center" wrap="wrap" className="mt-4 gap-x-5 gap-y-2 sm:mt-6">
-              <output className="price text-xl text-ink sm:text-2xl">{inr(dish.item.price)}</output>
-              <Magnetic>
+              {dish.item.price !== undefined && <output className="price text-xl text-ink sm:text-2xl">{inr(dish.item.price)}</output>}
+              {canOrder && <Magnetic>
                 <button
                   type="button"
                   disabled={inOrder >= MAX_QTY}
@@ -119,7 +159,7 @@ export function Hero() {
                 >
                   Add to Order
                 </button>
-              </Magnetic>
+              </Magnetic>}
               <a href="#menu" className="flex min-h-11 items-center text-sm font-medium text-ink/80 transition-colors hover:text-ink">
                 Explore Menu ↓
               </a>
@@ -130,7 +170,7 @@ export function Hero() {
           </VStack>
 
           <HStack aria-label="Choose a signature dish" role="group" className="w-full gap-2 sm:gap-3 lg:w-auto" {...hold}>
-            {HERO.map((d, i) => {
+            {slides.map((d, i) => {
               const active = i === index;
               return (
                 <button
@@ -147,7 +187,7 @@ export function Hero() {
                         key={`${index}-${autoplay}`}
                         className={`absolute inset-0 bg-brand ${autoplay ? "progress" : ""}`}
                         style={autoplay ? { animationDuration: `${HERO_HOLD_SECONDS}s`, animationPlayState: isHeld || isCovered ? "paused" : "running" } : undefined}
-                        onAnimationEnd={() => setIndex((index + 1) % HERO.length)}
+                        onAnimationEnd={() => setIndex((index + 1) % slides.length)}
                       />
                     )}
                   </span>

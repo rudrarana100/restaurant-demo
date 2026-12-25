@@ -6,7 +6,7 @@ import { Grid } from "@astryxdesign/core/Grid";
 import { Slider } from "@astryxdesign/core/Slider";
 import { VStack } from "@astryxdesign/core/Stack";
 import { BAKE_START, DOUGH_END, FLOOR, doughAt } from "@/lib/dough-shape";
-import { DOUGH_STAGES } from "@/lib/site";
+import type { Restaurant } from "../../data/types";
 import { EASE, reveal } from "@/lib/motion";
 import { useReduced } from "@/lib/use-media";
 import { MAX_QTY, useStore } from "./providers";
@@ -16,7 +16,7 @@ const blend = (color: string, share: number, base: string) => `color-mix(in srgb
 
 const START = doughAt(0).outline;
 const clock = (value: number) => (value <= BAKE_START ? `Hour ${value}` : `${(value - BAKE_START) * 10} seconds`);
-const stageAt = (value: number) => DOUGH_STAGES.findLast((s) => value >= s.from)!;
+type DoughData = NonNullable<Restaurant["dough"]>;
 
 /* Holds the per-frame state on its own, so the slider and text do not render with it. */
 function Drawing({ progress }: { progress: MotionValue<number> }) {
@@ -55,11 +55,18 @@ function Drawing({ progress }: { progress: MotionValue<number> }) {
 }
 
 export function Dough() {
+  const { dough } = useStore().data;
+  return dough?.stages.length ? <Scrubber dough={dough} /> : null;
+}
+
+function Scrubber({ dough }: { dough: DoughData }) {
+  const stageAt = (v: number) => dough.stages.findLast((s) => v >= s.from) ?? dough.stages[0];
   const [value, setValue] = useState(0);
   const reduced = useReduced();
   const soft = useSpring(0, { stiffness: 140, damping: 26 });
-  const { change, quantities } = useStore();
-  const inOrder = quantities.margherita ?? 0;
+  const { data, canOrder, change, quantities } = useStore();
+  const item = canOrder ? data.menu?.find((m) => m.id === dough.itemId) : undefined;
+  const inOrder = item ? (quantities[item.id] ?? 0) : 0;
 
   /* the first time it is seen, the dough rises on its own to show what the slider does */
   const panel = useRef<HTMLElement>(null);
@@ -118,7 +125,7 @@ export function Dough() {
     <section id="dough" aria-labelledby="dough-title" className="border-b border-hair">
       <MotionGrid className="mx-auto max-w-7xl grid-cols-1 gap-8 px-4 py-16 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-28" {...reveal}>
         <VStack justify="between" className="gap-8 lg:col-span-4">
-          <h2 id="dough-title" className="display max-w-[12ch] text-4xl text-ink sm:text-5xl">What 48 hours does to dough</h2>
+          <h2 id="dough-title" className="display max-w-[12ch] text-4xl text-ink sm:text-5xl">{dough.title}</h2>
           <VStack className="min-h-44 gap-3">
             <span className="price text-4xl text-ink sm:text-5xl">{clock(value)}</span>
             <h3 className="display text-xl text-brand">{stage.title}</h3>
@@ -156,10 +163,10 @@ export function Dough() {
           <button
             type="button"
             disabled={inOrder >= MAX_QTY}
-            onClick={() => (value === DOUGH_END ? change("margherita", 1) : scrub(DOUGH_END))}
+            onClick={() => (value === DOUGH_END && item ? change(item.id, 1) : scrub(DOUGH_END))}
             className="min-h-12 self-start border border-ink/25 px-6 text-sm font-semibold text-ink transition-colors hover:border-ink/70"
           >
-            {value === DOUGH_END ? "Add the Margherita to your order" : "Bake it"}
+            {value === DOUGH_END && item ? `Add the ${item.name.split(" ").at(-1)} to your order` : "Bake it"}
           </button>
         </VStack>
       </MotionGrid>
