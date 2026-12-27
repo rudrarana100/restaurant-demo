@@ -1,0 +1,2172 @@
+/* Hallmark · shape: Window Clock · genre: editorial · theme: custom · job: visit · idea: "The time is the headline: turn the dial to any hour and the street changes around a shop that stays open" · vibe: "watch face, lit shop, wrapped sweets, open all night"
+ * paper: oklch(95.8% 0.018 80) · accent: oklch(51.5% 0.194 25) · display: Gloock · body: Hanken Grotesk · hero: the live time in figures as wide as the phone, under it a round window with the street alive in it · nav: the name and three plain links · footer: the name across the page, then plain lines · imagery: sample product photographs, marked as samples, in frames that lose their wrapper as they arrive · signature: a 24-hour ring you turn to run the day over the shop
+ * axes: light-to-dark/high-contrast-serif/chromatic-red · posture: photographs carry the colour, the page stays paper and ink · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: E, the shop's own photographs are still missing; their places say what to photograph */
+/* Hallmark · waive 80 · the shop inside the clock is asked for by the owner's brief as an illustration in flat SVG · every photograph on the site is of goods, none of it stands for the shop */
+/* Hallmark · waive 83 · the client asked for shelves full of products, and a shop page is its goods · the bands between them are flat colour and type */
+/* Hallmark · waive 39b · the tall controls are product cards: the whole photograph opens the product · every real button is 48px */
+
+/* ==================== bands ====================
+   A page is a stack of flat bands. Each one names its ground, the ink that reads on it and its
+   first button. The shell and the top of each page take theirs from the hour, see tokens.css. */
+
+[data-site="up11"],
+.up-top,
+.up-page :is(.up-hero, .up-title, .up-one) {
+  --ground: var(--hour);
+  --on: var(--on-hour);
+  --quiet: var(--quiet-hour);
+}
+.up-page,
+.up-floor,
+.up-visit,
+.up-find,
+.up-slots,
+.up-map {
+  --ground: var(--paper);
+  --on: var(--ink);
+  --quiet: var(--ink-3);
+}
+.up-products,
+.up-foot {
+  --ground: var(--ink);
+  --on: var(--paper);
+  --quiet: var(--paper-3);
+}
+.up-ask {
+  --ground: var(--red);
+  --on: var(--paper);
+  --quiet: var(--paper);
+}
+.up-terrace,
+.up-cafe,
+.up-call {
+  --ground: var(--wine);
+  --on: var(--paper);
+  --quiet: var(--blush);
+}
+.up-code {
+  --ground: var(--amber);
+  --on: var(--ink);
+  --quiet: var(--ink);
+}
+[data-site="up11"],
+.up-page,
+.up-visit,
+.up-find,
+.up-floor,
+.up-slots,
+.up-map,
+.up-code {
+  --call: var(--red);
+  --call-ink: var(--paper);
+}
+[data-part="evening"] :is(.up-hero, .up-title, .up-one),
+[data-part="night"] :is(.up-hero, .up-title, .up-one),
+.up-products,
+.up-terrace,
+.up-cafe,
+.up-call,
+.up-ask,
+.up-foot {
+  --call: var(--amber);
+  --call-ink: var(--ink);
+}
+/* and a few grounds that are chosen by name */
+[data-tone="red"],
+[data-tone="ink"],
+[data-tone="wine"] {
+  --on: var(--paper);
+  --quiet: var(--paper);
+  --call: var(--amber);
+  --call-ink: var(--ink);
+}
+[data-tone="amber"],
+[data-tone="paper"] {
+  --on: var(--ink);
+  --quiet: var(--ink-3);
+  --call: var(--red);
+  --call-ink: var(--paper);
+}
+[data-tone="red"] {
+  --ground: var(--red);
+}
+[data-tone="ink"] {
+  --ground: var(--ink);
+}
+[data-tone="wine"] {
+  --ground: var(--wine);
+}
+[data-tone="amber"] {
+  --ground: var(--amber);
+  --quiet: var(--ink);
+}
+[data-tone="paper"] {
+  --ground: var(--paper);
+}
+.up-tone,
+[data-site="up11"],
+.up-page,
+.up-products,
+.up-trays,
+.up-terrace,
+.up-visit,
+.up-foot,
+.up-ask,
+.up-cafe,
+.up-find,
+.up-floor,
+.up-slots,
+.up-code,
+.up-call,
+.up-map {
+  background: var(--ground);
+  color: var(--on);
+}
+
+/* ==================== ground ==================== */
+
+[data-site="up11"] {
+  min-height: 100svh;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  text-align: start;
+}
+/* the library sets its own size on bare paragraphs and headings; here they take their parent's */
+[data-site="up11"] :where(p, h1, h2, h3, ul, address, figure, figcaption) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  list-style: none;
+}
+[data-site="up11"] :where(p) {
+  text-wrap: pretty;
+}
+[data-site="up11"] :where(h1, h2, h3) {
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+[data-site="up11"] h2 {
+  font-size: var(--head);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+[data-site="up11"] :focus-visible {
+  outline: 2px solid var(--on);
+  outline-offset: 4px;
+}
+[data-site="up11"] ::selection {
+  background: var(--on);
+  color: var(--ground);
+}
+.up-small,
+.up-price {
+  color: var(--quiet);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+.up-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.up-phone {
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: min(calc((100vw - 2 * var(--gutter)) / 8.3), 6rem);
+  line-height: 1.1;
+  min-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.up-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ==================== header ==================== */
+
+.up-top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  padding: var(--space-sm) var(--side) 0;
+  color: var(--on);
+}
+.up-board {
+  display: grid;
+  align-content: center;
+  min-height: 44px;
+  color: inherit;
+  font-family: var(--font-display);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.up-board span:first-child {
+  font-size: 1.625rem;
+}
+.up-board span:last-child {
+  font-size: 0.8125rem;
+}
+.up-links {
+  display: flex;
+  gap: var(--space-md);
+}
+.up-sample {
+  position: absolute;
+  top: 56px;
+  right: var(--side);
+  color: var(--quiet);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+@media (min-width: 48rem) {
+  .up-top {
+    padding-top: var(--space-lg);
+  }
+  .up-board span:first-child {
+    font-size: 2rem;
+  }
+  .up-board span:last-child {
+    font-size: 1rem;
+  }
+  .up-links {
+    gap: var(--space-xl);
+  }
+  .up-sample {
+    top: 72px;
+  }
+}
+
+/* ==================== a ground that spreads ==================== */
+
+.up-wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.up-wash i {
+  position: absolute;
+  top: var(--wash-y, 50%);
+  left: var(--wash-x, 50%);
+  width: var(--wash, 300vmax);
+  aspect-ratio: 1;
+  margin: calc(var(--wash, 300vmax) / -2);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 900ms var(--ease);
+}
+:is(.up-hero, .up-title, .up-one) > .up-wash [data-for="morning"] {
+  background: var(--dawn);
+}
+:is(.up-hero, .up-title, .up-one) > .up-wash [data-for="afternoon"] {
+  background: var(--paper);
+}
+:is(.up-hero, .up-title, .up-one) > .up-wash [data-for="evening"] {
+  background: var(--wine);
+}
+:is(.up-hero, .up-title, .up-one) > .up-wash [data-for="night"] {
+  background: var(--ink);
+}
+:is(.up-window, .up-scene) .up-wash [data-for="morning"] {
+  background: var(--peach);
+}
+:is(.up-window, .up-scene) .up-wash [data-for="afternoon"] {
+  background: var(--amber);
+}
+:is(.up-window, .up-scene) .up-wash [data-for="evening"] {
+  background: var(--red);
+}
+:is(.up-window, .up-scene) .up-wash [data-for="night"] {
+  background: var(--pitch);
+}
+[data-was="morning"] .up-wash [data-for="morning"],
+[data-was="afternoon"] .up-wash [data-for="afternoon"],
+[data-was="evening"] .up-wash [data-for="evening"],
+[data-was="night"] .up-wash [data-for="night"] {
+  z-index: 1;
+  transform: none;
+  transition: none;
+}
+[data-part="morning"] .up-wash [data-for="morning"],
+[data-part="afternoon"] .up-wash [data-for="afternoon"],
+[data-part="evening"] .up-wash [data-for="evening"],
+[data-part="night"] .up-wash [data-for="night"] {
+  z-index: 2;
+  transform: none;
+  transition: transform 900ms var(--ease);
+}
+
+/* ==================== hero ==================== */
+
+.up-hero {
+  --wash-y: 62%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  min-height: 100svh;
+  padding: var(--top) var(--side) var(--space-md);
+  overflow: clip;
+  color: var(--on);
+}
+.up-headline {
+  display: grid;
+  letter-spacing: -0.02em;
+}
+.up-time {
+  display: flex;
+  align-items: baseline;
+  gap: 0.09em;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-size: min(27vw, 17svh, 9rem);
+  line-height: 0.98;
+  white-space: nowrap;
+}
+.up-time > span {
+  display: flex;
+}
+.up-time small {
+  font-size: 0.4em;
+  letter-spacing: 0;
+}
+.up-open {
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+  font-size: min(15.4vw, 9.6svh, 5rem);
+  line-height: 1.06;
+}
+.up-open > span {
+  display: block;
+}
+/* a figure of the time: the real one, unseen, gives the width, and the strip rolls to it */
+.up-roll {
+  position: relative;
+  display: block;
+  /* only above and below: a figure on its way may be wider than the one it comes from */
+  overflow: visible clip;
+}
+.up-roll > span:first-child {
+  visibility: hidden;
+}
+.up-strip {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  transform: translateY(calc(var(--digit) * -10%));
+  transition: transform 420ms var(--ease);
+}
+.up-line {
+  max-width: 21rem;
+  margin-top: var(--space-xs);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.up-hero .up-clock {
+  justify-self: center;
+  margin-block: var(--space-md) var(--space-sm);
+}
+.up-hint {
+  min-height: 24px;
+  color: var(--quiet);
+  font-size: var(--text-sm);
+  line-height: 24px;
+}
+.up-hero .up-actions {
+  margin-top: var(--space-xs);
+}
+
+/* ==================== the clock ==================== */
+
+.up-clock {
+  position: relative;
+  display: block;
+  width: var(--clock);
+  height: var(--clock);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.up-clock svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.up-window {
+  --wash: 150%;
+  --wash-y: 24%;
+  position: absolute;
+  inset: 8.300%;
+  isolation: isolate;
+  border-radius: 50%;
+  background: var(--sky);
+  clip-path: circle(50%);
+}
+.up-window .up-wash i {
+  width: 200%;
+  margin: -100% -100%;
+}
+.up-bezel {
+  fill: var(--bezel);
+}
+.up-ticks {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.up-ticks-hour {
+  stroke-width: 2;
+  opacity: 1;
+}
+.up-figure {
+  fill: var(--mark);
+  font-family: var(--font-display);
+  font-size: 19px;
+}
+.up-hand,
+.up-orbit {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--turn, 0deg));
+}
+.up-hand {
+  pointer-events: none;
+}
+.up-point,
+.up-knob {
+  fill: var(--knob);
+}
+.up-knob {
+  stroke: var(--ground);
+  stroke-width: 5;
+}
+.up-knob-sun circle,
+.up-knob-moon {
+  fill: var(--knob-ink);
+}
+.up-knob-sun path {
+  fill: none;
+  stroke: var(--knob-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.up-knob-moon,
+[data-part="night"] .up-knob-sun {
+  opacity: 0;
+}
+[data-part="night"] .up-knob-moon {
+  opacity: 1;
+}
+/* only this takes the finger over from scrolling */
+.up-grip {
+  position: absolute;
+  top: calc(4.500% - 32px);
+  left: calc(50% - 32px);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+.up-grip:active {
+  cursor: grabbing;
+}
+[data-site="up11"] .up-grip:focus-visible {
+  outline-offset: -6px;
+}
+
+/* ---------- the street ---------- */
+
+.up-sun {
+  fill: var(--sun, var(--paper));
+}
+[data-part="morning"] .up-sun {
+  fill: var(--red);
+}
+[data-part="evening"] .up-sun {
+  fill: var(--amber);
+}
+.up-moon {
+  fill: var(--paper);
+}
+.up-wire,
+.up-string {
+  fill: none;
+  stroke: var(--iron);
+  stroke-width: 1.2;
+}
+.up-bulbs circle {
+  fill: var(--bulb);
+}
+.up-sign-a,
+.up-sign-b {
+  font-family: var(--font-display);
+}
+.up-sign-a {
+  fill: var(--sign-ink);
+  font-size: 33px;
+}
+.up-sign-b {
+  fill: var(--sign-2-ink);
+  font-size: 25.5px;
+}
+.up-steam {
+  fill: none;
+  stroke: var(--trim);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.up-beam,
+.up-spill {
+  fill: var(--lamp);
+  opacity: 0;
+}
+[data-part="evening"] .up-spill,
+[data-part="night"] .up-spill {
+  opacity: 0.3;
+}
+[data-part="night"] .up-beam {
+  opacity: 0.2;
+}
+.up-stars circle {
+  fill: var(--paper);
+}
+.up-stars,
+.up-birds,
+.up-kite,
+.up-moths {
+  opacity: 0;
+  transition: opacity 400ms linear;
+}
+[data-part="night"] :is(.up-stars, .up-moths),
+[data-part="morning"] .up-birds,
+[data-part="afternoon"] .up-kite {
+  opacity: 1;
+}
+.up-birds path {
+  fill: none;
+  stroke: var(--iron);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.up-moths circle {
+  fill: var(--lamp);
+}
+.up-frame,
+.up-wheel {
+  fill: none;
+  stroke: var(--lane);
+  stroke-width: 2;
+}
+/* whoever needs something at this hour walks up from outside the window, and leaves when it passes */
+.up-cast {
+  --away: -300px;
+  transition: transform 1400ms cubic-bezier(0.4, 0, 0.3, 1);
+}
+.up-cast[data-from="right"] {
+  --away: 240px;
+}
+[data-part]:not([data-part="morning"]) .up-cast[data-for="morning"],
+[data-part]:not([data-part="afternoon"]) .up-cast[data-for="afternoon"],
+[data-part]:not([data-part="evening"]) .up-cast[data-for="evening"],
+[data-part]:not([data-part="night"]) .up-cast[data-for="night"] {
+  transform: translateX(var(--away));
+}
+
+/* ==================== a photo and its wrapper ==================== */
+
+.up-pic {
+  position: relative;
+  display: block;
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--ink-2);
+}
+.up-pic img {
+  object-fit: cover;
+}
+.up-pic-name {
+  position: absolute;
+  inset: auto var(--space-md) var(--space-md);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+.up-pic::before,
+.up-pic::after {
+  position: absolute;
+  inset: 0 -1px;
+  z-index: 1;
+  background: var(--red);
+  content: "";
+  transform: translateX(102%);
+  pointer-events: none;
+}
+.up-pic::after {
+  background: var(--amber);
+}
+.up-pic[data-wrap="1"]::before {
+  background: var(--paper);
+}
+.up-pic[data-wrap="1"]::after {
+  background: var(--red);
+}
+.up-pic[data-wrap="2"]::before {
+  background: var(--amber);
+}
+.up-pic[data-wrap="2"]::after {
+  background: var(--paper);
+}
+
+/* ==================== home: products ==================== */
+
+.up-products {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block: var(--space-3xl);
+}
+.up-products > :not(.up-rail) {
+  margin-inline: var(--side);
+}
+.up-products .up-small {
+  max-width: 24rem;
+  margin-top: calc(var(--space-sm) * -1);
+}
+.up-rail {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--side) var(--space-sm);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--side);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.up-rail li {
+  flex: none;
+  width: min(66vw, 21rem);
+  scroll-snap-align: start;
+}
+.up-product {
+  display: grid;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.up-product .up-pic {
+  aspect-ratio: 4 / 5;
+  transition: transform 320ms var(--ease);
+}
+.up-product-name {
+  margin-top: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.up-product .up-price {
+  margin-top: var(--space-xs);
+}
+
+/* ==================== home: four trays ==================== */
+
+.up-trays {
+  padding: var(--space-3xl) var(--side) var(--space-3xl);
+}
+.up-trays ul {
+  margin-top: var(--space-xl);
+}
+.up-trays li {
+  position: sticky;
+  top: calc(var(--space-md) + var(--i) * 12px);
+  view-timeline-axis: block;
+}
+.up-trays li + li {
+  margin-top: var(--space-lg);
+}
+.up-tray {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: min(76svh, 34rem);
+  overflow: clip;
+  border-radius: calc(var(--radius) * 2);
+  text-decoration: none;
+  transform-origin: 50% 0;
+}
+.up-tray .up-pic {
+  border-radius: 0;
+}
+.up-tray-words {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-lg) var(--gutter);
+}
+.up-tray h3 {
+  font-size: min(11vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.up-more {
+  margin-top: var(--space-xs);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* ==================== home: terrace ==================== */
+
+.up-lights {
+  display: block;
+  width: 100%;
+  min-width: 44rem;
+  height: auto;
+  overflow: visible;
+}
+.up-lights .up-wire {
+  stroke: var(--on);
+  stroke-width: 2;
+}
+.up-cap {
+  fill: var(--on);
+}
+.up-glass {
+  fill: var(--wine-2);
+}
+.up-lit {
+  fill: var(--glow);
+}
+.up-lamp {
+  transform-origin: 0 0;
+}
+.up-terrace {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-lg) var(--space-md);
+  padding: 0 var(--side) var(--space-3xl);
+  overflow: clip;
+}
+.up-terrace > * {
+  grid-column: 1 / -1;
+}
+.up-terrace > .up-lights {
+  margin-inline: calc(var(--side) * -1);
+  width: calc(100% + 2 * var(--side));
+}
+.up-terrace-words {
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-lg) var(--space-xl);
+}
+.up-terrace-words .up-actions {
+  margin-top: var(--space-sm);
+}
+.up-terrace > .up-terrace-a {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 5;
+}
+.up-terrace > .up-terrace-b {
+  z-index: 1;
+  grid-column: 3 / -1;
+  aspect-ratio: 1;
+  margin-top: calc(var(--space-3xl) * -1);
+}
+
+/* ==================== home: visit ==================== */
+
+.up-visit,
+.up-find {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+  padding: var(--space-3xl) var(--side);
+}
+.up-visit h2,
+.up-find h2 {
+  font-size: min(18.6vw, 11rem);
+  line-height: 0.94;
+}
+address > span {
+  display: block;
+}
+.up-pin {
+  display: block;
+  width: 48px;
+  height: 64px;
+  overflow: visible;
+}
+.up-pin-shade {
+  fill: var(--paper-2);
+}
+
+/* ==================== footer ==================== */
+
+.up-foot {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-2xl) var(--side) var(--space-xl);
+}
+.up-foot a {
+  color: inherit;
+  text-decoration: none;
+}
+.up-foot-name {
+  font-family: var(--font-display);
+  font-size: min(33vw, 16rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.up-foot-name .up-rise {
+  display: block;
+}
+.up-foot-name .up-rise + .up-rise {
+  font-size: 0.427em;
+  line-height: 1;
+}
+.up-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+.up-foot li a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+}
+.up-foot > p:last-child {
+  max-width: 26rem;
+  color: var(--quiet);
+  font-size: var(--text-sm);
+}
+
+/* ==================== the top of the other pages ==================== */
+
+.up-title {
+  --wash-x: 90%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-lg);
+  padding: calc(var(--top) + var(--space-xl)) var(--side) var(--space-xl);
+  overflow: clip;
+  color: var(--on);
+}
+.up-title h1 {
+  font-size: min(23vw, 13rem, (100vw - 2 * var(--gutter)) / var(--letters) / 0.57);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.up-pocket {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: fit-content;
+  color: inherit;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.up-pocket b {
+  display: block;
+  font-weight: 500;
+}
+.up-pocket-clock {
+  flex: none;
+  width: var(--pocket);
+  height: var(--pocket);
+}
+.up-pocket .up-clock {
+  scale: tan(atan2(var(--pocket), var(--clock)));
+  transform-origin: 0 0;
+}
+
+.up-title h1[data-long] {
+  font-size: min(17.5vw, 11rem, (100vw - 2 * var(--gutter)) / var(--letters) / 0.57);
+}
+
+/* the words over the sky are read at every hour */
+.up-top[data-sky] {
+  --quiet: var(--on);
+}
+
+/* ==================== home: the way into the day ==================== */
+
+.up-hours {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-3xl) var(--side);
+}
+.up-hours li a {
+  display: grid;
+  gap: var(--space-xs);
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--on);
+  color: inherit;
+  text-decoration: none;
+}
+.up-hours li a > :first-child {
+  font-weight: 500;
+}
+.up-hours li a > :last-child {
+  font-family: var(--font-display);
+  font-size: min(8.4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* ==================== one product ==================== */
+
+.up-one {
+  --wash-y: 80%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--top) var(--side) var(--space-2xl);
+  overflow: clip;
+  color: var(--on);
+}
+.up-one .up-big {
+  margin-inline: calc(var(--side) * -1);
+}
+.up-one .up-big .up-pic {
+  aspect-ratio: 1;
+  max-height: 52svh;
+  width: 100%;
+  border-radius: 0;
+}
+.up-one-words {
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: start;
+}
+.up-one h1 {
+  font-size: min(17vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.up-one-price {
+  margin-top: var(--space-xs);
+  font-size: var(--text-lg);
+}
+.up-one .up-actions {
+  margin-block: var(--space-md) var(--space-lg);
+}
+
+/* the way on: a name as wide as the screen, and its photo */
+.up-next {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--space-md);
+  align-items: end;
+  padding: var(--space-2xl) var(--side);
+  text-decoration: none;
+}
+.up-next > span:first-child {
+  display: grid;
+  gap: var(--space-xs);
+}
+.up-next-label {
+  font-weight: 500;
+}
+.up-next-name {
+  font-family: var(--font-display);
+  font-size: min(12.4vw, 8rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.up-next .up-pic {
+  aspect-ratio: 4 / 5;
+}
+
+/* one shelf: its photo runs from edge to edge under its name */
+.up-shelf .up-pic {
+  border-radius: var(--radius);
+}
+.up-shelf .up-big .up-pic {
+  aspect-ratio: 5 / 4;
+  max-height: 60svh;
+  width: 100%;
+  border-radius: 0;
+}
+
+/* ==================== shop ==================== */
+
+.up-tabs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-inline: var(--side);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--paper-2);
+  background: var(--paper);
+}
+.up-tabs-line {
+  position: relative;
+  width: max-content;
+}
+.up-tabs-line::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100px;
+  height: 3px;
+  background: var(--red);
+  content: "";
+  transform: translateX(var(--x, 0)) scaleX(var(--w, 0));
+  transform-origin: 0 0;
+  transition: transform 420ms var(--ease);
+}
+.up-floor .up-tabs {
+  height: auto;
+}
+.up-tabs .astryx-tab-strip {
+  gap: var(--space-lg);
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  /* the library fades the ends of a long strip with a gradient */
+  mask-image: none;
+  transition: none;
+}
+.up-tabs .astryx-tab {
+  height: 60px;
+  padding-inline: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  text-align: start;
+  white-space: nowrap;
+}
+.up-tabs .astryx-tab[data-selected] {
+  color: var(--ink);
+}
+.up-tabs .astryx-tab span {
+  font-size: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+}
+.up-tabs .astryx-tab-indicator {
+  display: none;
+}
+.up-tabs .astryx-tab:focus-visible {
+  outline-offset: -4px;
+}
+/* the library's own note for keyboard users */
+.up-tabs [data-astryx-layer-root] {
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+.up-note {
+  max-width: 24rem;
+  padding: var(--space-lg) var(--side) 0;
+  box-sizing: content-box;
+  color: var(--quiet);
+  font-size: var(--text-sm);
+}
+.up-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-md);
+  padding: var(--space-lg) var(--side) var(--space-3xl);
+}
+/* one in every five is shown large */
+.up-grid li:nth-child(5n + 1) {
+  grid-column: 1 / -1;
+}
+.up-grid li:nth-child(5n + 1) .up-pic {
+  aspect-ratio: 1;
+}
+.up-grid li:nth-child(5n + 1) .up-product-name {
+  font-size: 2.25rem;
+}
+/* the last one does not stand beside a gap */
+.up-grid li:last-child:nth-child(5n + 2),
+.up-grid li:last-child:nth-child(5n + 4) {
+  grid-column: 1 / -1;
+}
+.up-grid li:last-child:nth-child(5n + 2) .up-pic,
+.up-grid li:last-child:nth-child(5n + 4) .up-pic {
+  aspect-ratio: 5 / 4;
+}
+.up-ask {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+  padding: var(--space-3xl) var(--side);
+}
+
+/* ==================== terrace page ==================== */
+
+.up-cafe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: 0 var(--side) var(--space-3xl);
+  overflow: clip;
+}
+.up-cafe > .up-lights {
+  width: calc(100% + 2 * var(--side));
+  margin: 0 calc(var(--side) * -1) var(--space-md);
+}
+.up-cafe .up-small {
+  max-width: 24rem;
+}
+.up-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-md);
+  margin-top: var(--space-md);
+}
+.up-menu .up-pic {
+  aspect-ratio: 4 / 5;
+}
+.up-menu h3 {
+  margin-top: var(--space-sm);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+/* one across the page, then two side by side */
+.up-menu li:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+.up-menu li:nth-child(3n + 1) .up-pic {
+  aspect-ratio: 5 / 4;
+}
+.up-menu li:nth-child(3n + 1) h3 {
+  font-size: 2.25rem;
+}
+.up-cafe-hours {
+  display: grid;
+  gap: var(--space-sm);
+  padding-top: var(--space-2xl);
+}
+.up-slots {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-3xl) var(--side);
+}
+/* a place kept for a photo: a flat frame that says what belongs there */
+.up-slot {
+  position: relative;
+  display: grid;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+.up-slot .up-pic {
+  height: 100%;
+  border-radius: inherit;
+}
+.up-slot figcaption {
+  display: grid;
+  align-content: end;
+  gap: var(--space-xs);
+  position: relative;
+  margin: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.up-slot figcaption b {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.up-slot figcaption span {
+  max-width: 12em;
+  font-family: var(--font-display);
+  font-size: min(8vw, 2.5rem);
+  line-height: 1.05;
+}
+.up-slots .up-slot:nth-child(2) {
+  aspect-ratio: 1;
+}
+.up-slots .up-slot:nth-child(3n + 1) {
+  background: var(--amber);
+}
+.up-slots .up-slot:nth-child(3n) {
+  background: var(--ink);
+  color: var(--paper);
+}
+/* the street from the clock stands in for the shop front, with the words on a card */
+.up-slot-art {
+  position: absolute;
+  inset: 0;
+  background: var(--sky);
+}
+.up-slot-art .up-street {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.up-slot :is(.up-slot-art, .up-pic) + figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  gap: 0;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.up-slot :is(.up-slot-art, .up-pic) + figcaption span {
+  max-width: 20em;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+.up-slot > .up-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* ==================== visit page ==================== */
+
+.up-pair .up-slot {
+  aspect-ratio: 1;
+  border-radius: 0;
+}
+.up-code,
+.up-call {
+  display: grid;
+  gap: var(--space-md);
+  align-content: center;
+  justify-items: start;
+  padding: var(--space-3xl) var(--side);
+}
+.up-code h2 {
+  font-size: min(16.6vw, 6.5rem);
+  white-space: nowrap;
+}
+.up-code h2 span {
+  display: block;
+  font-size: 2rem;
+  letter-spacing: 0;
+}
+.up-code p {
+  max-width: 24rem;
+}
+
+/* ==================== a sheet over the page ==================== */
+
+.up-map {
+  box-shadow: none;
+}
+.up-map,
+.up-map > div {
+  border-radius: calc(var(--radius) * 2);
+}
+.up-map::backdrop {
+  background: color-mix(in srgb, var(--ink) 84%, transparent);
+}
+.up-map .astryx-layout-header {
+  height: auto;
+}
+.up-map .astryx-dialog-header {
+  align-items: center;
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--paper);
+}
+.up-map .astryx-dialog-header-title-block {
+  height: auto;
+  margin: 0;
+}
+.up-map .astryx-dialog-header-end-content {
+  margin: 0;
+}
+/* the cross ends where the text column ends */
+.up-map .astryx-dialog-header-end-content button,
+.up-map .astryx-dialog-header-end-content button > span {
+  justify-content: flex-end;
+}
+[data-site="up11"] .up-map h2 {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+/* it takes the focus only so that a screen reader starts here; it is not a control */
+[data-site="up11"] .up-map h2:focus-visible {
+  outline: none;
+}
+.up-map .astryx-dialog-header-close-icon,
+.up-map .astryx-dialog-header-close-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.up-map iframe {
+  display: block;
+  width: 100%;
+  height: min(60dvh, 36rem);
+  border: 0;
+  background: var(--paper-2);
+}
+.up-map .up-actions {
+  padding: var(--space-md);
+}
+
+/* ==================== wider screens ==================== */
+
+@media (min-width: 48rem) {
+  .up-hours li a {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .up-next {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: var(--space-xl);
+  }
+  .up-shelf .up-big .up-pic {
+    aspect-ratio: 21 / 9;
+  }
+  .up-hero .up-clock {
+    justify-self: end;
+  }
+  .up-rail {
+    gap: var(--space-lg);
+  }
+  .up-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: var(--space-2xl) var(--space-lg);
+    padding-top: var(--space-xl);
+  }
+  /* on four columns the large one takes a block of four */
+  .up-grid li:nth-child(5n + 1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .up-grid li:nth-child(10n + 6) {
+    grid-column: 3 / span 2;
+  }
+  /* and the last few fill what is left of theirs */
+  .up-grid li:last-child:nth-child(5n + 2),
+  .up-grid li:last-child:nth-child(5n + 4) {
+    grid-column: span 2;
+  }
+  .up-grid li:last-child:nth-child(5n + 2),
+  .up-grid li:last-child:nth-child(5n + 3),
+  .up-grid li:nth-last-child(2):nth-child(5n + 2) {
+    grid-row: span 2;
+  }
+  .up-grid li,
+  .up-grid .up-product {
+    display: grid;
+  }
+  .up-grid .up-product {
+    align-content: start;
+  }
+  /* a tall one stretches its photo, a small one keeps its shape */
+  .up-grid li:nth-child(5n + 1) .up-product,
+  .up-grid li:last-child .up-product,
+  .up-grid li:nth-last-child(2):nth-child(5n + 2) .up-product {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    align-content: stretch;
+  }
+  .up-grid li:nth-child(5n + 1) .up-pic,
+  .up-grid li:last-child .up-pic,
+  .up-grid li:nth-last-child(2):nth-child(5n + 2) .up-pic {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 14rem;
+  }
+  /* these can stand on a row with nothing beside them to hold it open */
+  .up-grid li:nth-child(5n + 1) .up-pic,
+  .up-grid li:last-child:nth-child(5n + 2) .up-pic,
+  .up-grid li:last-child:nth-child(5n + 3) .up-pic,
+  .up-grid li:nth-last-child(2):nth-child(5n + 2) .up-pic {
+    min-height: 26rem;
+  }
+  .up-menu {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-2xl) var(--space-lg);
+  }
+  /* large and small change sides from row to row */
+  .up-menu li,
+  .up-menu li:nth-child(3n + 1) {
+    grid-column: span 5;
+  }
+  .up-menu li:nth-child(4n + 1),
+  .up-menu li:nth-child(4n) {
+    grid-column: span 7;
+  }
+  .up-menu .up-pic,
+  .up-menu li:nth-child(3n + 1) .up-pic {
+    height: 26rem;
+    aspect-ratio: auto;
+  }
+  .up-menu h3 {
+    font-size: 2.25rem;
+  }
+  .up-slots {
+    grid-template-columns: 7fr 5fr;
+  }
+  .up-slots .up-slot:nth-child(3n + 1) {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+  .up-slots .up-slot:nth-child(2) {
+    aspect-ratio: 4 / 3;
+  }
+  .up-slot figcaption {
+    padding: var(--space-lg);
+  }
+}
+@media (min-width: 64rem) {
+  .up-hero {
+    --wash-x: 74%;
+    --wash-y: 50%;
+    grid-template: "head clock" auto "line clock" auto "act clock" auto "hint clock" 1fr / minmax(0, 1fr) auto;
+    align-content: center;
+    column-gap: var(--space-xl);
+    padding-block: 112px var(--space-lg);
+  }
+  .up-headline {
+    grid-area: head;
+    align-self: end;
+  }
+  .up-time {
+    font-size: min(13vw, 30svh, 13rem);
+  }
+  .up-open {
+    font-size: min(7.4vw, 17svh, 7.4rem);
+  }
+  .up-line {
+    grid-area: line;
+    max-width: 26rem;
+    margin-top: var(--space-md);
+    font-size: var(--text-lg);
+  }
+  .up-hero .up-clock {
+    grid-area: clock;
+    align-self: center;
+    margin: 0;
+  }
+  .up-hero .up-actions {
+    grid-area: act;
+    margin-top: var(--space-xl);
+  }
+  .up-hero .up-hint {
+    grid-area: hint;
+    margin-top: var(--space-lg);
+  }
+  .up-products,
+  .up-trays,
+  .up-visit,
+  .up-ask {
+    padding-block: var(--space-4xl);
+  }
+  .up-rail li {
+    width: 22rem;
+  }
+  .up-tray {
+    grid-template: minmax(0, 1fr) / minmax(0, 7fr) minmax(0, 5fr);
+    height: min(76svh, 40rem);
+  }
+  .up-tray-words {
+    align-content: end;
+    padding: var(--space-xl);
+  }
+  .up-terrace {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-bottom: var(--space-4xl);
+  }
+  .up-terrace-words {
+    grid-column: 1 / span 5;
+    align-content: center;
+    gap: var(--space-lg);
+  }
+  .up-terrace > .up-terrace-a {
+    grid-column: 7 / -1;
+    grid-row: 2 / span 2;
+  }
+  .up-terrace > .up-terrace-b {
+    grid-column: 4 / span 4;
+    grid-row: 3;
+    align-self: end;
+    margin: 0 0 calc(var(--space-2xl) * -1);
+  }
+  .up-terrace > .up-small {
+    grid-column: 8 / -1;
+    margin-top: var(--space-md);
+  }
+  .up-visit {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .up-visit > * {
+    grid-column: 1 / -1;
+  }
+  .up-visit address {
+    grid-column: 1 / span 5;
+    font-size: var(--text-lg);
+  }
+  .up-visit .up-phone {
+    grid-column: 7 / -1;
+    font-size: min(5.4vw, 5rem);
+  }
+  .up-visit > p {
+    grid-column: 1 / span 5;
+  }
+  .up-visit .up-actions {
+    grid-column: 7 / -1;
+  }
+  .up-one {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl);
+    align-items: end;
+    min-height: 100svh;
+    padding-bottom: var(--space-xl);
+  }
+  .up-one .up-big {
+    margin-inline: 0;
+  }
+  .up-one .up-big .up-pic {
+    height: calc(100svh - var(--top) - var(--space-xl));
+    max-height: none;
+    aspect-ratio: auto;
+    border-radius: var(--radius);
+  }
+  .up-one h1 {
+    font-size: min(8.6vw, 8.5rem);
+  }
+  .up-hours {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--space-xl);
+    align-content: start;
+    padding-block: var(--space-4xl);
+  }
+  .up-hours ul {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .up-hours .up-actions {
+    align-self: end;
+  }
+  /* the place on the left, how to get there on the right */
+  .up-cafe > .up-lights {
+    margin-bottom: calc(var(--space-lg) * -2);
+  }
+  .up-find {
+    grid-template: "pin ." auto "place address" 1fr "place act" auto / minmax(0, 7fr) minmax(0, 5fr);
+    padding-block: var(--space-2xl) var(--space-4xl);
+  }
+  .up-find h2 {
+    grid-area: place;
+  }
+  .up-find address {
+    grid-area: address;
+    align-self: end;
+    font-size: var(--text-lg);
+  }
+  .up-find .up-actions {
+    grid-area: act;
+    margin-bottom: var(--space-md);
+  }
+  .up-title {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    padding-top: calc(var(--top) + var(--space-2xl));
+  }
+  .up-foot {
+    grid-template-columns: 5fr 7fr;
+    align-items: baseline;
+    padding-top: var(--space-3xl);
+  }
+  .up-foot-name {
+    grid-column: 1 / -1;
+    font-size: min(10.9vw, 10.4rem);
+    white-space: nowrap;
+  }
+  .up-foot-name .up-rise {
+    display: inline;
+  }
+  .up-foot-name .up-rise + .up-rise {
+    font-size: 1em;
+  }
+  .up-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .up-pair .up-slot {
+    aspect-ratio: 4 / 3;
+  }
+  .up-pair .up-code {
+    padding: var(--space-2xl) var(--gutter);
+  }
+  .up-code h2 {
+    font-size: min(5.9vw, 6rem);
+  }
+}
+/* a phone held sideways */
+@media (min-width: 40rem) and (max-width: 63.99rem) and (max-height: 30rem) {
+  .up-hero {
+    grid-template: "head clock" auto "line clock" auto "act clock" auto "hint clock" 1fr / minmax(0, 1fr) auto;
+    column-gap: var(--space-lg);
+  }
+  .up-headline {
+    grid-area: head;
+  }
+  .up-time {
+    font-size: 26svh;
+  }
+  .up-open {
+    font-size: 15svh;
+  }
+  .up-line {
+    grid-area: line;
+  }
+  .up-hero .up-clock {
+    grid-area: clock;
+    margin: -48px 0 0;
+  }
+  .up-hero .up-actions {
+    grid-area: act;
+    margin-top: var(--space-md);
+  }
+  .up-hero .up-hint {
+    grid-area: hint;
+  }
+}
+
+/* ==================== motion ====================
+   Transforms and opacity only. Each scene stops when nobody is looking at it. */
+
+/* words come up from behind their line */
+.up-rise > span {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.06em;
+  padding-block: 0.08em 0.14em;
+  margin-block: -0.08em -0.14em;
+  white-space: pre;
+}
+.up-rise > span > span {
+  display: inline-block;
+  transition: transform 900ms var(--ease) calc(var(--i) * 70ms);
+}
+[data-js] .up-rise[data-show]:not([data-seen]) > span > span {
+  transform: translateY(118%);
+}
+.up-rise[data-now-in] > span > span,
+.up-open > span {
+  animation: up-rise 900ms var(--ease) calc(80ms + var(--i, 1) * 70ms) backwards;
+}
+@keyframes up-rise {
+  from {
+    transform: translateY(118%);
+  }
+}
+
+/* two sheets of foil slide off, one after the other, and the photo settles behind them */
+[data-js] .up-pic[data-show]:not([data-seen])::before,
+[data-js] .up-pic[data-show]:not([data-seen])::after {
+  transform: none;
+}
+.up-pic[data-seen]::after {
+  transition: transform 700ms var(--ease) 60ms;
+}
+.up-pic[data-seen]::before {
+  transition: transform 800ms var(--ease) 220ms;
+}
+.up-pic img {
+  transition: transform 1400ms var(--ease) 100ms;
+}
+[data-js] .up-pic[data-show]:not([data-seen]) img {
+  transform: scale(1.25);
+}
+
+/* a photo that flew in from another page has no wrapper left */
+.up-pic[data-open]::before,
+.up-pic[data-open]::after {
+  display: none;
+}
+[data-js] .up-pic[data-open][data-show] img {
+  transform: none;
+  transition: none;
+}
+
+/* the clock comes in once */
+.up-hero .up-clock {
+  animation: up-open-clock 1000ms var(--ease) 120ms backwards;
+}
+@keyframes up-open-clock {
+  from {
+    opacity: 0;
+    transform: scale(0.86) rotate(-24deg);
+  }
+}
+
+/* ---------- life in the street ---------- */
+
+.up-cat {
+  transform-origin: 213px 143px;
+}
+.up-tail {
+  fill: none;
+  stroke: var(--hair);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-origin: 221px 142px;
+  animation: up-tail 2.8s ease-in-out infinite alternate;
+}
+@keyframes up-tail {
+  from {
+    transform: rotate(-26deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+/* The end of a loop wakes the page, so quick movements put many beats into one long loop. */
+.up-blades,
+.up-birds path {
+  will-change: transform;
+  animation-timing-function: linear(0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0) !important;
+}
+.up-blades {
+  transform-origin: 178px 218px;
+  animation: up-blades 10.4s linear infinite;
+}
+@keyframes up-blades {
+  to {
+    transform: scaleX(0.15);
+  }
+}
+.up-wave {
+  transform-origin: 5px -33px;
+  animation: up-wave 5s ease-in-out infinite;
+}
+@keyframes up-wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(58deg);
+  }
+  68%,
+  80% {
+    transform: rotate(-12deg);
+  }
+  74%,
+  86% {
+    transform: rotate(14deg);
+  }
+}
+.up-steam {
+  animation: up-steam 2.6s linear infinite;
+}
+@keyframes up-steam {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.up-birds {
+  animation: up-birds 11s linear infinite;
+}
+@keyframes up-birds {
+  from {
+    transform: translate(-30px, 96px);
+  }
+  to {
+    transform: translate(420px, 44px);
+  }
+}
+.up-birds path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: up-flap 16.8s linear calc(var(--i) * -140ms) infinite;
+}
+@keyframes up-flap {
+  to {
+    transform: scaleY(0.25);
+  }
+}
+.up-kite {
+  transform-origin: 331px 187px;
+  animation: up-kite 4.5s ease-in-out infinite alternate;
+}
+@keyframes up-kite {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+.up-moths circle {
+  transform-origin: 49px 190px;
+  animation: up-moth 24s linear calc(var(--i) * -900ms) infinite;
+}
+@keyframes up-moth {
+  to {
+    transform: rotate(3600deg);
+  }
+}
+.up-stars g {
+  animation: up-twinkle 3s ease-in-out calc(var(--i) * -700ms) infinite alternate;
+}
+[data-part="evening"] .up-bulbs g,
+[data-part="night"] .up-bulbs g {
+  animation: up-twinkle 1.8s ease-in-out calc(var(--i) * -430ms) infinite alternate;
+}
+@keyframes up-twinkle {
+  to {
+    opacity: 0.35;
+  }
+}
+.up-ride {
+  animation: up-ride 13s linear 2s infinite backwards;
+}
+@keyframes up-ride {
+  from {
+    transform: translateX(calc(var(--ride, 260px) * -1));
+  }
+  55%,
+  to {
+    transform: translateX(var(--ride, 260px));
+  }
+}
+.up-wheel {
+  animation: up-wheel 18s linear infinite;
+}
+@keyframes up-wheel {
+  to {
+    transform: rotate(7200deg);
+  }
+}
+
+/* ---------- lights, pin, buttons ---------- */
+
+.up-lit {
+  transition: opacity 90ms linear calc(300ms + var(--i) * 130ms);
+}
+[data-js] .up-lights:not([data-seen]) .up-lit {
+  opacity: 0;
+}
+.up-lamp {
+  animation: up-lamp 3.6s ease-in-out calc(var(--i) * -620ms) infinite alternate;
+}
+@keyframes up-lamp {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+[data-js] .up-pin:not([data-seen]) :is(.up-pin-body, .up-pin-shade) {
+  opacity: 0;
+}
+.up-pin[data-seen] .up-pin-body {
+  transform-origin: 24px 58px;
+  animation: up-drop 900ms linear backwards;
+}
+.up-pin-shade {
+  transform-origin: 24px 60px;
+}
+.up-pin[data-seen] .up-pin-shade {
+  animation: up-shade 900ms linear backwards;
+}
+@keyframes up-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-160px);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 0.7);
+  }
+  12% {
+    opacity: 1;
+  }
+  45% {
+    transform: none;
+    animation-timing-function: linear;
+  }
+  52% {
+    transform: scale(1.14, 0.82);
+    animation-timing-function: cubic-bezier(0, 0.4, 0.4, 1);
+  }
+  70% {
+    transform: translateY(-22px);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 0.7);
+  }
+  88% {
+    transform: none;
+  }
+  93% {
+    transform: scale(1.05, 0.94);
+  }
+}
+@keyframes up-shade {
+  0% {
+    transform: scale(0.1);
+  }
+  45% {
+    transform: none;
+  }
+  70% {
+    transform: scale(0.7);
+  }
+  88% {
+    transform: none;
+  }
+}
+/* nothing moves out of sight: scenes scrolled away, and whoever is out at another hour */
+[data-rest] *,
+[data-part]:not([data-part="morning"]) :is(.up-birds, .up-birds *),
+[data-part]:not([data-part="afternoon"]) .up-kite,
+[data-part]:not([data-part="night"]) :is(.up-stars, .up-moths) * {
+  animation-play-state: paused !important;
+}
+
+/* ---------- tied to the scroll, by the browser itself ---------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* a tray that is covered sinks back a little */
+    .up-tray {
+      animation: up-sink linear both;
+      animation-timeline: var(--next);
+      animation-range: entry 0% contain 0%;
+    }
+    .up-trays li:last-child .up-tray {
+      animation: none;
+    }
+    @keyframes up-sink {
+      to {
+        transform: scale(0.93);
+      }
+    }
+    /* the second photo of the terrace moves faster than the page */
+    .up-terrace-b {
+      animation: up-float linear both;
+      animation-timeline: view();
+    }
+    @keyframes up-float {
+      from {
+        transform: translateY(72px);
+      }
+      to {
+        transform: translateY(-72px);
+      }
+    }
+    /* products in the row lean in as they enter and out as they leave */
+    .up-rail li {
+      animation: up-pass linear both;
+      animation-timeline: view(inline);
+    }
+    @keyframes up-pass {
+      from {
+        transform: rotate(5deg) scale(0.9);
+      }
+      28%,
+      72% {
+        transform: none;
+      }
+      to {
+        transform: rotate(-5deg) scale(0.9);
+      }
+    }
+    .up-foot-name {
+      animation: up-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes up-slide {
+      from {
+        transform: translateX(14%);
+      }
+    }
+  }
+}
+
+/* ==================== states ==================== */
+
+.up-links [aria-current="page"],
+.up-links a:hover,
+.up-foot a:hover,
+.up-pocket:hover b,
+[data-site="up11"] .astryx-button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.up-phone:hover,
+.up-product:hover .up-product-name {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.14em;
+}
+/* the library tints its buttons with a gradient and fades their colours; here a colour is flat */
+[data-site="up11"] .astryx-button {
+  background-image: none;
+  transition: transform 160ms var(--ease);
+}
+[data-site="up11"] .astryx-button:active,
+.up-product:active .up-pic {
+  transform: scale(0.96);
+}
+[data-site="up11"] .astryx-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.up-links a,
+.up-tabs .astryx-tab,
+.up-tabs .astryx-tab > * {
+  transition: none;
+}
+.up-tabs .astryx-tab > * {
+  background: transparent;
+}
+/* a small button with a full-size place to tap */
+.up-now::after {
+  position: absolute;
+  inset: -8px -16px;
+  content: "";
+}
+[data-site="up11"] .up-now {
+  height: 24px;
+  color: var(--on);
+}
+
+/* ---------- the sheet comes up from below ---------- */
+
+.up-map[open] {
+  animation: up-sheet 480ms var(--ease);
+}
+@keyframes up-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(72px) scale(0.97);
+  }
+}
+
+/* ==================== from page to page ====================
+   The old page fades, the new one comes up, and the clock travels from its place on one page to
+   its place on the other. */
+
+/* The page being left stays whole where it is and the new one comes in over it, so there is
+   never an empty screen between them. Three things are carried across above both: the header,
+   the clock, and a photo that is on the two of them. */
+.up-top:not([data-away]) {
+  view-transition-name: up11-top;
+}
+:root:has([data-site="up11"])::view-transition {
+  pointer-events: none;
+}
+:root:has([data-site="up11"])::view-transition-old(root) {
+  display: none;
+}
+:root:has([data-site="up11"])::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.up-turn) {
+  animation: up-stay 300ms both;
+}
+::view-transition-new(.up-turn) {
+  animation: up-arrive 300ms linear both;
+}
+@keyframes up-stay {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes up-arrive {
+  from {
+    opacity: 0;
+  }
+}
+::view-transition-group(up11-top) {
+  z-index: 3;
+  animation: none;
+}
+::view-transition-old(up11-top),
+::view-transition-new(up11-top) {
+  animation-duration: 300ms;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+::view-transition-group(.up-carried) {
+  z-index: 2;
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease);
+}
+/* see flight.ts; it holds both pages until the photo is in its place */
+::view-transition-group(up11-photo) {
+  z-index: 2;
+  animation: up-stay 560ms both;
+}
+::view-transition-old(up11-photo) {
+  display: none;
+}
+::view-transition-new(up11-photo) {
+  animation: none;
+}
+/* the filter: what stays glides to its new place */
+::view-transition-group(.up-item) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(.up-item):only-child {
+  animation: up-shrink 200ms linear both;
+}
+::view-transition-new(.up-item):only-child {
+  animation: up-grow 480ms var(--ease) 140ms both;
+}
+@keyframes up-shrink {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes up-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-site="up11"] *,
+  [data-site="up11"] *::before,
+  [data-site="up11"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -1,0 +1,219 @@
+/* The inks, the sizes and the four parts of the day. up11.css only uses these names. */
+
+/* ==================== tokens ==================== */
+
+:root:has([data-site="up11"]) {
+  /* four inks */
+  --paper: #f8f0e3;
+  --ink: #1d1311;
+  --red: #be1622;
+  --amber: #f3b04b;
+  /* and flat shades of them */
+  --paper-2: #f0dfc8;
+  --paper-3: #cbb9a4;
+  --ink-2: #35241f;
+  --ink-3: #6a4f44;
+  --wine: #4b0d15;
+  --wine-2: #73131d;
+  --blush: #e3bfa9;
+  /* skies and lamplight */
+  --dawn: #f4e3ce;
+  --peach: #f8cfa6;
+  --pitch: #0c0807;
+  --glow: #ffd98f;
+
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --head: clamp(2.75rem, 11.8vw, 5.5rem);
+
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  /* the one curve for everything that moves */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  --radius: 4px;
+  --gutter: 20px;
+  /* the page never runs wider than 1408px; past that the margins grow */
+  --page: 88rem;
+  --side: max(var(--gutter), calc((100% - var(--page)) / 2));
+  --top: 76px;
+
+  /* the big clock takes what the words leave of the first screen */
+  --clock: clamp(220px, min(100vw - 2 * var(--gutter), 100svh - 426px), 420px);
+  --pocket: 72px;
+
+  /* the shared shell reads these names */
+  --ne-bg: var(--paper);
+  --ne-ink: var(--ink);
+  --ne-brand: var(--red);
+}
+@media (min-width: 48rem) {
+  :root:has([data-site="up11"]) {
+    --gutter: 40px;
+    --top: 88px;
+    --clock: clamp(280px, min(100vw - 2 * var(--gutter), 100svh - 480px), 560px);
+    --pocket: 112px;
+  }
+}
+@media (min-width: 64rem) {
+  :root:has([data-site="up11"]) {
+    --gutter: 64px;
+    --clock: clamp(300px, min(46vw, 100svh - 136px), 720px);
+  }
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) and (max-height: 30rem) {
+  :root:has([data-site="up11"]) {
+    --clock: calc(100svh - 32px);
+  }
+}
+/* next/font puts its two names on this element */
+.up-fonts {
+  --font-display: var(--font-gloock), serif;
+  --font-body: var(--font-hanken), sans-serif;
+}
+
+/* ==================== four parts of the day ==================== */
+
+[data-part] {
+  --iron: var(--ink);
+  --hair: var(--ink);
+  --skin: #a5683f;
+  --cloth-a: var(--red);
+  --cloth-b: var(--amber);
+  --cloth-c: var(--paper);
+  --cloth-d: var(--ink-2);
+  --cloth-e: var(--paper);
+  --good-a: var(--red);
+  --good-b: var(--amber);
+  --good-c: var(--paper);
+  --good-d: #7c9a78;
+  --leaf: #4d6b4c;
+  --sack: #cba878;
+  --glass: var(--paper-2);
+  --cold: #dfe6da;
+  --plank: var(--ink-3);
+  --counter: #6b2a1c;
+  --counter-2: #8b3a26;
+  --trim: var(--paper);
+  --awn-a: var(--red);
+  --awn-b: var(--paper);
+  --shade-a: var(--red);
+  --shade-b: var(--paper);
+}
+[data-part="morning"] {
+  --hour: var(--dawn);
+  --on-hour: var(--ink);
+  --quiet-hour: var(--ink-3);
+  --sky: var(--peach);
+  --far: #eab98a;
+  --far-2: var(--peach);
+  --wall: #fbf3e6;
+  --wall-2: #e8d5bb;
+  --within: #46231b;
+  --sign: var(--red);
+  --sign-ink: var(--paper);
+  --sign-2: var(--ink);
+  --sign-2-ink: var(--paper);
+  --kerb-a: #e8d5bb;
+  --road: #a67f63;
+  --lane: #c9a88a;
+  --bulb: #fbf3e6;
+  --lamp: var(--paper-2);
+  --bezel: var(--ink);
+  --mark: var(--paper);
+  --knob: var(--amber);
+  --knob-ink: var(--ink);
+}
+[data-part="afternoon"] {
+  --hour: var(--paper);
+  --on-hour: var(--ink);
+  --quiet-hour: var(--ink-3);
+  --sky: var(--amber);
+  --far: #e0952f;
+  --far-2: var(--amber);
+  --wall: #fbf3e6;
+  --wall-2: #ecd9bd;
+  --within: #46231b;
+  --sign: var(--red);
+  --sign-ink: var(--paper);
+  --sign-2: var(--ink);
+  --sign-2-ink: var(--paper);
+  --cloth-b: #4d6b4c;
+  --kerb-a: var(--paper-2);
+  --road: #8a6047;
+  --lane: #b88d6d;
+  --bulb: #fbf3e6;
+  --lamp: var(--paper-2);
+  --bezel: var(--ink);
+  --mark: var(--paper);
+  --knob: var(--amber);
+  --knob-ink: var(--ink);
+}
+[data-part="evening"] {
+  --hour: var(--wine);
+  --on-hour: var(--paper);
+  --quiet-hour: #e3bfa9;
+  --sky: var(--red);
+  --far: #8f101b;
+  --far-2: var(--amber);
+  --wall: #e9b48a;
+  --wall-2: #c98d62;
+  --within: var(--amber);
+  --plank: #8b3a26;
+  --sign: var(--ink);
+  --sign-ink: var(--amber);
+  --sign-2: var(--amber);
+  --sign-2-ink: var(--ink);
+  --good-b: #6b2a1c;
+  --cloth-a: var(--wine);
+  --shade-a: var(--amber);
+  --awn-a: var(--ink);
+  --awn-b: var(--amber);
+  --kerb-a: #a5432f;
+  --road: #35110f;
+  --lane: #6b2a1c;
+  --bulb: var(--glow);
+  --lamp: var(--glow);
+  --bezel: var(--ink);
+  --mark: var(--paper);
+  --knob: var(--amber);
+  --knob-ink: var(--ink);
+}
+[data-part="night"] {
+  --hour: var(--ink);
+  --on-hour: var(--paper);
+  --quiet-hour: var(--paper-3);
+  --sky: var(--pitch);
+  --far: #231714;
+  --far-2: var(--pitch);
+  --wall: #4a332b;
+  --wall-2: var(--ink-2);
+  --within: var(--amber);
+  --plank: #8b3a26;
+  --sign: var(--red);
+  --sign-ink: var(--paper);
+  --sign-2: var(--amber);
+  --sign-2-ink: var(--ink);
+  --good-b: #6b2a1c;
+  --leaf: #3d5440;
+  --iron: var(--pitch);
+  --trim: #8a6650;
+  --shade-b: var(--paper-3);
+  --kerb-a: #4a332b;
+  --road: #17100e;
+  --lane: #4a332b;
+  --bulb: var(--glow);
+  --lamp: var(--glow);
+  --bezel: var(--ink-2);
+  --mark: var(--paper);
+  --knob: var(--paper);
+  --knob-ink: var(--ink);
+}

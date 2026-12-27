@@ -1,0 +1,176 @@
+/* Hallmark · shape: Scroll Clock · genre: editorial · theme: custom · job: visit · idea: "The page is the clock: scroll through six moments of a day and the street behind keeps the time" · vibe: "watch face, lit shop, wrapped sweets, open all night"
+ * paper: oklch(95.8% 0.018 80) · accent: oklch(51.5% 0.194 25) · display: Gloock · body: Hanken Grotesk · hero: the running time over a street that fills the screen · nav: the name and three plain links · footer: the name across the page, then plain lines · imagery: sample product photographs, marked as samples, in frames that lose their wrapper as they arrive · signature: a 24-hour ring you turn to run the day over the shop
+ * axes: light-to-dark/high-contrast-serif/chromatic-red · posture: photographs carry the colour, the page stays paper and ink · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: E, the shop's own photographs are still missing; their places say what to photograph */
+
+/* ==================== 24 hours ====================
+   The street fills the screen and stays; the cards pass in front of it. */
+
+.up-day {
+  isolation: isolate;
+}
+.up-stage {
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  height: 100svh;
+  overflow: clip;
+  background: var(--sky);
+  color: var(--on-hour);
+}
+.up-stage-top {
+  position: absolute;
+  top: var(--top);
+  left: var(--side);
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+}
+/* The running time waits under its line until the day starts, and steps aside while a card, which
+   has its own time on it, passes over. */
+.up-stage .up-time {
+  overflow: visible clip;
+  transition: opacity 160ms linear;
+}
+.up-day[data-covered] .up-stage .up-time {
+  opacity: 0;
+}
+.up-stage .up-time > * {
+  transition: transform 600ms var(--ease);
+}
+.up-day:not([data-started]) .up-stage .up-time > * {
+  transform: translateY(110%);
+}
+.up-stage-words {
+  display: grid;
+  align-items: center;
+}
+.up-stage-words > * {
+  grid-area: 1 / 1;
+  max-width: 11rem;
+  transition: opacity 300ms linear;
+}
+.up-day:not([data-started]) .up-stage-words b,
+.up-day[data-started] .up-stage-words > span {
+  opacity: 0;
+}
+.up-scene {
+  /* the whole board; the shop is seven tenths of it. It takes the width, or the height that
+     the words leave */
+  --street: min(124vw, 150svh - 390px);
+  --wash-y: 60%;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.up-scene .up-street,
+.up-scene .up-orbit {
+  position: absolute;
+  bottom: calc(var(--street) * -0.05);
+  left: calc(var(--street-x, 50%) - var(--street) / 2);
+  width: var(--street);
+  height: var(--street);
+}
+.up-scene :is(.up-street, .up-orbit svg) {
+  display: block;
+  overflow: visible;
+}
+.up-scene .up-orbit {
+  inset-block-start: auto;
+  inset-inline-end: auto;
+}
+.up-scene .up-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.up-day-flow {
+  margin-top: -100svh;
+  padding-bottom: 24svh;
+  /* the stage behind is for looking; its clock is a link */
+  pointer-events: none;
+}
+.up-day-title {
+  height: 100svh;
+  padding: var(--top) var(--side) 0;
+  color: var(--on-hour);
+}
+.up-hour {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0 var(--side) 64svh;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  border-radius: calc(var(--radius) * 2);
+  pointer-events: auto;
+  scroll-margin-top: 24svh;
+}
+.up-hour:last-child {
+  margin-bottom: 0;
+  padding-bottom: var(--space-lg);
+}
+.up-hour > p {
+  margin-bottom: calc(var(--space-xs) * -1);
+  font-weight: 500;
+}
+.up-hour ul {
+  display: flex;
+  gap: var(--space-sm);
+}
+.up-hour li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.up-hour .up-price {
+  display: none;
+}
+.up-hour .up-product-name {
+  margin-top: var(--space-xs);
+  font-size: 1.125rem;
+}
+
+@media (min-width: 48rem) {
+  .up-hour {
+    width: 26rem;
+    margin-inline: auto var(--side);
+    padding: var(--space-lg);
+  }
+  .up-hour h2 {
+    font-size: 3.25rem;
+  }
+  .up-scene .up-ride {
+    --ride: 900px;
+    animation-duration: 26s;
+  }
+  .up-scene .up-cast {
+    --away: -460px;
+  }
+  .up-scene .up-cast[data-from="right"] {
+    --away: 460px;
+  }
+}
+@media (min-width: 64rem) {
+  /* the shop to the left, the cards go by on the right */
+  .up-scene {
+    --street: min(60vw, 140svh - 424px);
+    --street-x: 42%;
+  }
+  /* the sun and the moon pass under the time and to its right, never behind it */
+  .up-scene .up-orbit {
+    margin-bottom: calc(var(--space-2xl) * -1);
+    margin-left: calc(var(--street) * 0.12);
+  }
+}
+/* less room between the clock and the terrace */
+@media (min-width: 64rem) and (max-width: 89.99rem) {
+  .up-stage-words > * {
+    max-width: 6.5rem;
+  }
+}
+@media (min-width: 100rem) {
+  /* the margins are wide here, so the words start further in */
+  .up-scene {
+    --street: min(60rem, 140svh - 424px);
+    --street-x: 45%;
+  }
+}
