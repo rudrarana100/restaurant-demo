@@ -23,6 +23,9 @@ export function DayScroll({ children }: { children: React.ReactNode }) {
     const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const time = page.querySelector<HTMLElement>(".up-stage .up-time")!;
     let stops: { y: number; minute: number; half: number }[] = [];
+    /* the running time stands still on the screen, so where it is only changes with its size */
+    let timeBox = { top: 0, bottom: 0 };
+    let screen = 0;
     let isBeside = false;
     let isReady = false;
     clearTimeout(leaving);
@@ -40,26 +43,29 @@ export function DayScroll({ children }: { children: React.ReactNode }) {
         }),
       ];
       /* on a wide screen the cards go by on the right and never reach it */
-      isBeside = page.querySelector<HTMLElement>("[data-at]")!.getBoundingClientRect().left > time.getBoundingClientRect().right;
+      const box = time.getBoundingClientRect();
+      const stage = page.querySelector(".up-stage")!.getBoundingClientRect();
+      timeBox = { top: box.top - stage.top, bottom: box.bottom - stage.top };
+      screen = window.innerHeight;
+      isBeside = page.querySelector<HTMLElement>("[data-at]")!.getBoundingClientRect().left > box.right;
     };
     const read = () => {
-      const box = time.getBoundingClientRect();
       /* the page is on its way out and no longer shown */
-      if (!box.height) return;
+      if (timeBox.bottom === timeBox.top) return;
       const y = window.scrollY;
-      page.toggleAttribute("data-started", y > window.innerHeight * 0.22);
+      page.toggleAttribute("data-started", y > screen * 0.22);
       page.toggleAttribute(
         "data-covered",
         !isBeside &&
           stops.some((stop) => {
-            const centre = stop.y - y + window.innerHeight / 2;
-            return centre - stop.half < box.bottom && centre + stop.half > box.top;
+            const centre = stop.y - y + screen / 2;
+            return centre - stop.half < timeBox.bottom && centre + stop.half > timeBox.top;
           }),
       );
       if (!isReady) return;
-      const next = stops.findIndex((stop) => stop.y > y);
-      if (next < 1) return scrub(next ? stops[stops.length - 1].minute : START);
-      const [a, b] = [stops[next - 1], stops[next]];
+      const after = stops.findIndex((stop) => stop.y > y);
+      if (after < 1) return scrub(after ? stops[stops.length - 1].minute : START);
+      const [a, b] = [stops[after - 1], stops[after]];
       const part = (y - a.y) / (b.y - a.y);
       /* with little motion asked for, the hour changes once per card */
       scrub(a.minute + (b.minute - a.minute) * (isCalm ? Math.round(part) : part));
@@ -70,6 +76,8 @@ export function DayScroll({ children }: { children: React.ReactNode }) {
       read();
     });
     resized.observe(page);
+    /* a browser tells of a scroll once a frame, before anything on the page has moved: the one moment
+       when reading the place costs nothing */
     window.addEventListener("scroll", read, { passive: true });
     const starting = setTimeout(
       () => {

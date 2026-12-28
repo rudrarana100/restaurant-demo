@@ -37,15 +37,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
   }, []);
 
   /* The phone browser's own bar takes the colour of the page. Next writes that tag again for
-     every page, so watch for new ones. The tag below is for the moments when there is none. */
+     every page, so watch for new ones. The tag below is for the moments when there is none. It
+     waits until the hour has stopped running: reading a colour back is slow on a phone. */
   useEffect(() => {
     if (!part) return;
-    const ground = getComputedStyle(document.querySelector("[data-site]")!).getPropertyValue(isSky ? "--sky" : "--hour");
+    const pages = new MutationObserver(() => paint());
+    let ground = "";
     const paint = () => document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => (meta.content = ground));
-    paint();
-    const pages = new MutationObserver(paint);
-    pages.observe(document.head, { childList: true });
-    return () => pages.disconnect();
+    const settled = setTimeout(() => {
+      ground = getComputedStyle(top.current!).getPropertyValue(isSky ? "--sky" : "--hour");
+      paint();
+      pages.observe(document.head, { childList: true });
+    }, 400);
+    return () => {
+      clearTimeout(settled);
+      pages.disconnect();
+    };
   }, [part, isSky]);
 
   return (

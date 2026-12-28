@@ -8,15 +8,15 @@
 
 /* ==================== bands ====================
    A page is a stack of flat bands. Each one names its ground, the ink that reads on it and its
-   first button. The shell and the top of each page take theirs from the hour, see tokens.css. */
+   first button. The header and the top of each page take theirs from the hour, see tokens.css. */
 
-[data-site="up11"],
 .up-top,
 .up-page :is(.up-hero, .up-title, .up-one) {
   --ground: var(--hour);
   --on: var(--on-hour);
   --quiet: var(--quiet-hour);
 }
+[data-site="up11"],
 .up-page,
 .up-floor,
 .up-visit,
@@ -159,9 +159,12 @@
   outline: 2px solid var(--on);
   outline-offset: 4px;
 }
-[data-site="up11"] ::selection {
-  background: var(--on);
-  color: var(--ground);
+/* for a mouse only: a browser works this out again for every element whenever a colour changes */
+@media (hover: hover) and (pointer: fine) {
+  [data-site="up11"] ::selection {
+    background: var(--on);
+    color: var(--ground);
+  }
 }
 .up-small,
 .up-price {
@@ -413,7 +416,7 @@
   isolation: isolate;
   border-radius: 50%;
   background: var(--sky);
-  clip-path: circle(50%);
+  overflow: clip;
 }
 .up-window .up-wash i {
   width: 200%;
@@ -558,13 +561,13 @@
 [data-part="afternoon"] .up-kite {
   opacity: 1;
 }
-.up-birds path {
+.up-bird {
   fill: none;
   stroke: var(--iron);
   stroke-width: 1.8;
   stroke-linecap: round;
 }
-.up-moths circle {
+.up-moth {
   fill: var(--lamp);
 }
 .up-frame,
@@ -1743,7 +1746,7 @@ address > span {
 }
 /* The end of a loop wakes the page, so quick movements put many beats into one long loop. */
 .up-blades,
-.up-birds path {
+.up-bird {
   will-change: transform;
   animation-timing-function: linear(0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0) !important;
 }
@@ -1802,7 +1805,7 @@ address > span {
     transform: translate(420px, 44px);
   }
 }
-.up-birds path {
+.up-bird {
   transform-box: fill-box;
   transform-origin: 50% 100%;
   animation: up-flap 16.8s linear calc(var(--i) * -140ms) infinite;
@@ -1824,7 +1827,7 @@ address > span {
     transform: rotate(7deg);
   }
 }
-.up-moths circle {
+.up-moth {
   transform-origin: 49px 190px;
   animation: up-moth 24s linear calc(var(--i) * -900ms) infinite;
 }
@@ -1833,11 +1836,11 @@ address > span {
     transform: rotate(3600deg);
   }
 }
-.up-stars g {
+.up-star {
   animation: up-twinkle 3s ease-in-out calc(var(--i) * -700ms) infinite alternate;
 }
-[data-part="evening"] .up-bulbs g,
-[data-part="night"] .up-bulbs g {
+[data-part="evening"] .up-bulb,
+[data-part="night"] .up-bulb {
   animation: up-twinkle 1.8s ease-in-out calc(var(--i) * -430ms) infinite alternate;
 }
 @keyframes up-twinkle {
@@ -1845,16 +1848,22 @@ address > span {
     opacity: 0.35;
   }
 }
+.up-hero :is(.up-hand, .up-orbit),
+.up-day :is(.up-hand, .up-orbit) {
+  will-change: transform;
+}
+/* as far as 260 of the board's 400 */
 .up-ride {
+  pointer-events: none;
   animation: up-ride 13s linear 2s infinite backwards;
 }
 @keyframes up-ride {
   from {
-    transform: translateX(calc(var(--ride, 260px) * -1));
+    transform: translateX(calc(var(--ride, 65%) * -1));
   }
   55%,
   to {
-    transform: translateX(var(--ride, 260px));
+    transform: translateX(var(--ride, 65%));
   }
 }
 .up-wheel {
@@ -1940,18 +1949,20 @@ address > span {
     transform: none;
   }
 }
-/* nothing moves out of sight: scenes scrolled away, and whoever is out at another hour */
+/* Nothing moves out of sight: scenes scrolled away, and whoever is out at another hour. The parts
+   are named one by one: a star after the hour would make the phone look at the whole page. */
 [data-rest] *,
-[data-part]:not([data-part="morning"]) :is(.up-birds, .up-birds *),
+[data-part]:not([data-part="morning"]) :is(.up-birds, .up-bird),
 [data-part]:not([data-part="afternoon"]) .up-kite,
-[data-part]:not([data-part="night"]) :is(.up-stars, .up-moths) * {
+[data-part]:not([data-part="night"]) :is(.up-star, .up-moth) {
   animation-play-state: paused !important;
 }
 
 /* ---------- tied to the scroll, by the browser itself ---------- */
 
+/* on a wide screen only: on a phone each of these is one more picture to put together per frame */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (pointer: fine) {
     /* a tray that is covered sinks back a little */
     .up-tray {
       animation: up-sink linear both;
@@ -2006,6 +2017,71 @@ address > span {
         transform: translateX(14%);
       }
     }
+  }
+}
+
+/* ==================== phones and tablets ====================
+   What moves here answers to the visitor: pages, photos, headings, the clock and the sky. The
+   small loops inside the drawings rest, because a phone has to paint a whole drawing again for
+   every step of one. The cyclist still goes by. */
+
+@media (max-width: 63.99rem), (pointer: coarse) {
+  :is(.up-tail, .up-blades, .up-wave, .up-steam, .up-birds, .up-bird, .up-kite, .up-moth, .up-wheel, .up-lamp),
+  [data-part] :is(.up-star, .up-bulb) {
+    animation: none;
+    will-change: auto;
+  }
+  .up-birds {
+    transform: translate(250px, 62px);
+  }
+  /* a heading comes up in one piece, not word by word */
+  .up-rise[data-show] {
+    display: block;
+    transition: opacity 400ms linear, transform 700ms var(--ease);
+  }
+  [data-js] .up-rise[data-show]:not([data-seen]) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .up-foot-name .up-rise {
+    display: inline-block;
+  }
+  .up-rise[data-show] > span {
+    overflow: visible;
+  }
+  [data-js] .up-rise[data-show] > span > span,
+  [data-js] .up-rise[data-show]:not([data-seen]) > span > span {
+    transform: none;
+    transition: none;
+  }
+  /* the wrapper comes off and the photo under it stands still */
+  [data-js] .up-pic[data-show] img {
+    transform: none;
+    transition: none;
+  }
+  /* the new colour fades in over the old one, not a disc many screens wide */
+  .up-wash i,
+  .up-window .up-wash i {
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 0;
+    opacity: 0;
+    transform: none;
+  }
+  [data-was="morning"] .up-wash [data-for="morning"],
+  [data-was="afternoon"] .up-wash [data-for="afternoon"],
+  [data-was="evening"] .up-wash [data-for="evening"],
+  [data-was="night"] .up-wash [data-for="night"] {
+    opacity: 1;
+  }
+  [data-part="morning"] .up-wash [data-for="morning"],
+  [data-part="afternoon"] .up-wash [data-for="afternoon"],
+  [data-part="evening"] .up-wash [data-for="evening"],
+  [data-part="night"] .up-wash [data-for="night"] {
+    opacity: 1;
+    transition: opacity 500ms linear;
   }
 }
 

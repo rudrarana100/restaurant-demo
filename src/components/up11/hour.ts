@@ -30,6 +30,11 @@ const live = () => Math.floor(Date.now() / 60_000 + IST) % DAY;
 /* where the hand is drawn; it can sit between two minutes while it moves */
 let hand: number | null = null;
 let isPicked = false;
+/* While the hand runs by itself the figures go in larger steps: the hand is smooth either way,
+   and new figures on every frame are too much for a phone. */
+const RUNNING = 30;
+const SCROLLING = 15;
+let grain = 0;
 let glide = 0;
 /* where a moving hand is going */
 let goal: number | null = null;
@@ -41,7 +46,7 @@ let timer: ReturnType<typeof setInterval> | undefined;
 const listeners = new Set<() => void>();
 
 const position = () => (hand ??= live());
-const minuteShown = () => (isPicked ? wrap(Math.round(position() / STEP) * STEP) : Math.floor(position()));
+const minuteShown = () => (grain ? wrap(Math.round(position() / grain) * grain) : isPicked ? wrap(Math.round(position() / STEP) * STEP) : Math.floor(position()));
 
 function move(minute: number) {
   const before = partAt(minuteShown()).id;
@@ -55,6 +60,7 @@ function stopGlide() {
   glide = 0;
   goal = null;
   isChasing = false;
+  grain = 0;
 }
 
 /* the short way round, in step with the screen */
@@ -104,6 +110,7 @@ export function scrub(minute: number) {
   goal = wrap(minute);
   if (isGoing) return;
   isChasing = true;
+  grain = SCROLLING;
   const frame = () => {
     const distance = wrap(goal! - position() + DAY / 2) - DAY / 2;
     if (Math.abs(distance) < 0.5) {
@@ -126,6 +133,7 @@ export function backToNow() {
 export function playDay() {
   if (hasPlayed || isPicked || glide || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   hasPlayed = true;
+  grain = RUNNING;
   let start = 0;
   const frame = (now: number) => {
     start ||= now;
@@ -168,7 +176,7 @@ export const usePicked = () => useSyncExternalStore(subscribe, () => isPicked, (
 /* Turns an element with the hour, frame by frame, without rendering React. */
 export function useTurn(ref: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
-    const turn = () => ref.current?.style.setProperty("--turn", `${degrees(position()).toFixed(2)}deg`);
+    const turn = () => ref.current?.style.setProperty("transform", `rotate(${degrees(position()).toFixed(2)}deg)`);
     turn();
     return subscribe(turn);
   }, [ref]);

@@ -64,6 +64,7 @@
   isolation: isolate;
 }
 .up-scene .up-street,
+.up-scene .up-ride,
 .up-scene .up-orbit {
   position: absolute;
   bottom: calc(var(--street) * -0.05);
@@ -71,7 +72,7 @@
   width: var(--street);
   height: var(--street);
 }
-.up-scene :is(.up-street, .up-orbit svg) {
+.up-scene :is(.up-street, .up-ride, .up-orbit svg) {
   display: block;
   overflow: visible;
 }
@@ -129,6 +130,23 @@
   font-size: 1.125rem;
 }
 
+/* upright, the board is wider than the screen: the street past it is not drawn */
+@media (max-width: 47.99rem) and (orientation: portrait) {
+  .up-scene .up-street {
+    overflow: clip;
+  }
+  .up-stage .up-strip {
+    transition: none;
+  }
+  /* whoever comes next is there at once: a card is in front of them anyway */
+  .up-scene .up-cast {
+    transition: none;
+  }
+  /* the street is right behind it, as large as the screen */
+  .up-stage .up-clock .up-street {
+    display: none;
+  }
+}
 @media (min-width: 48rem) {
   .up-hour {
     width: 26rem;
@@ -139,7 +157,7 @@
     font-size: 3.25rem;
   }
   .up-scene .up-ride {
-    --ride: 900px;
+    --ride: 225%;
     animation-duration: 26s;
   }
   .up-scene .up-cast {

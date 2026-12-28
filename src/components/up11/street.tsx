@@ -33,7 +33,11 @@ function shelf(x: number, y: number, until: number, seed: number) {
 const stock = [shelf(116, 234, 262, 1), shelf(116, 254, 262, 4), shelf(116, 274, 262, 2)];
 
 /* strips of small packets, hung from the front edge as every shop here does */
-const strips = [88, 97, 106, 268, 277].map((x, s) => range(s % 2 ? 6 : 7).map((i) => ({ x, y: 212 + i * 8, fill: GOODS[(i + s * 3) % 4] })));
+const strips = [88, 97, 106, 268, 277].flatMap((x, s) => range(s % 2 ? 6 : 7).map((i) => ({ x, y: 212 + i * 8, colour: (i + s * 3) % 4 })));
+/* everything of one colour is one shape: fewer pieces to colour when the hour changes */
+const packets = GOODS.map((_, c) => strips.filter((s) => s.colour === c).map((s) => box(s.x, s.y, 7, 6.5)).join(""));
+const FRIDGE = [242, 262, 282, 302];
+const bottles = GOODS.map((_, c) => FRIDGE.flatMap((y, r) => range(4).filter((i) => (i + r) % 4 === c).map((i) => `M${+(291 + i * 5.4).toFixed(1)} ${y}v-8q0-1.500 1-2.500v-3h2v3q1 1 1 2.500v8z`)).join(""));
 
 /* ---------- people: feet at 0, about 52 units tall ---------- */
 
@@ -192,7 +196,7 @@ export function Street({ isLively = false, isWide = false, isOpen = false }: { i
       <g className="up-bulbs">
         {/* every third one flickers together: three layers for the phone to move, not eighteen */}
         {range(3).map((set) => (
-          <g key={set} style={{ "--i": set } as React.CSSProperties}>
+          <g key={set} className="up-bulb" style={{ "--i": set } as React.CSSProperties}>
             {lights.filter((_, i) => i % 3 === set).map(([x, y]) => (
               <circle key={x} cx={x} cy={y} r="2.600" />
             ))}
@@ -243,18 +247,16 @@ export function Street({ isLively = false, isWide = false, isOpen = false }: { i
 
       {/* shelves */}
       <path fill="var(--plank)" d={range(3).map((i) => box(112, 234 + i * 20, 150, 2.5)).join("")} />
-      {stock.map((row, r) => row.map((d, c) => <path key={`${r}${c}`} fill={GOODS[c]} d={d} />))}
+      {GOODS.map((fill, c) => (
+        <path key={c} fill={fill} d={stock.map((row) => row[c]).join("")} />
+      ))}
       {/* the fridge */}
       <path fill="var(--iron)" d={box(286, 220, 30, 102)} />
       <path fill="var(--cold)" d={box(289, 224, 24, 86)} />
-      {[242, 262, 282, 302].map((y, r) => (
-        <g key={y}>
-          {range(4).map((i) => (
-            <path key={i} fill={GOODS[(i + r) % 4]} d={`M${291 + i * 5.4} ${y}v-8q0-1.500 1-2.500v-3h2v3q1 1 1 2.500v8z`} />
-          ))}
-          <path fill="var(--iron)" d={box(289, y, 24, 1.5)} />
-        </g>
+      {bottles.map((d, c) => (
+        <path key={c} fill={GOODS[c]} d={d} />
       ))}
+      <path fill="var(--iron)" d={FRIDGE.map((y) => box(289, y, 24, 1.5)).join("")} />
       {isLively && (
         <g className="up-fan">
           <path fill="var(--iron)" d={box(177, 210, 2, 7)} />
@@ -286,8 +288,8 @@ export function Street({ isLively = false, isWide = false, isOpen = false }: { i
       <path fill="var(--trim)" d="M178 284v-8q0-5 6-5h3q6 0 6 5v8zM193 279l5-5v3l-4 5zM182 270h7v-2h-7z" />
       {isLively && <path className="up-steam" d="M183 264q-4-5 0-9t0-9M188 262q-4-5 0-9t0-9" />}
 
-      {strips.flat().map((s) => (
-        <path key={`${s.x} ${s.y}`} fill={s.fill} d={box(s.x, s.y, 7, 6.5)} />
+      {packets.map((d, c) => (
+        <path key={c} fill={GOODS[c]} d={d} />
       ))}
       <path fill="var(--awn-a)" d={awning(202, 70, 20, 13, 0)} />
       <path fill="var(--awn-b)" d={awning(202, 70, 20, 13, 1)} />
@@ -319,7 +321,7 @@ export function Street({ isLively = false, isWide = false, isOpen = false }: { i
               [20, 9],
               [36, -3],
             ].map(([x, y], i) => (
-              <path key={i} style={{ "--i": i } as React.CSSProperties} d={`M${x} ${y}q4-5 7 0q3-5 7 0`} />
+              <path key={i} className="up-bird" style={{ "--i": i } as React.CSSProperties} d={`M${x} ${y}q4-5 7 0q3-5 7 0`} />
             ))}
           </g>
           <g className="up-kite">
@@ -328,7 +330,7 @@ export function Street({ isLively = false, isWide = false, isOpen = false }: { i
           </g>
           <g className="up-moths">
             {range(3).map((i) => (
-              <circle key={i} style={{ "--i": i } as React.CSSProperties} cx={48 + i * 5} cy={196 + i * 4} r="1.300" />
+              <circle key={i} className="up-moth" style={{ "--i": i } as React.CSSProperties} cx={48 + i * 5} cy={196 + i * 4} r="1.300" />
             ))}
           </g>
           {CAST.map(({ part, from, who }) => (
@@ -336,27 +338,31 @@ export function Street({ isLively = false, isWide = false, isOpen = false }: { i
               {who}
             </g>
           ))}
-          {/* a cycle goes by */}
-          <g className="up-ride">
-            <g transform="translate(200 384)">
-              <path className="up-frame" d="M-20-10L-8-28H12L20-10M-8-28L0-10H-20M0-10L12-28M10-34h7M-11-31h7" />
-              {[-20, 20].map((x) => (
-                <g key={x} transform={`translate(${x} -10)`}>
-                  <g className="up-wheel">
-                    <circle r="10" />
-                    <path d="M-10 0h20M0-10v20" />
-                  </g>
-                </g>
-              ))}
-              <path fill="var(--cloth-d)" d="M-9-32l12 1 4 11-6 9-3-1 4-8-4-5h-9z" />
-              <path fill="var(--cloth-a)" d="M-10-31l3-20q1-4 5-4t5 4l1 9 11 6-1 3-13-5-1 9z" />
-              <path fill="var(--skin)" d={dot(0, -61, 5.5)} />
-              <path fill="var(--hair)" d="M-6-61a6 6 0 0 1 12 0q-3-3.500-6-3t-6 3z" />
-              <path fill="var(--good-c)" d={box(-28, -30, 14, 10)} />
-            </g>
-          </g>
         </>
       )}
     </svg>
   );
 }
+
+/* A cycle goes by. It is a drawing of its own over the street, so the phone slides one finished
+   picture along and never paints the street again for it. */
+export const Ride = () => (
+  <svg className="up-ride" viewBox="0 0 400 400" aria-hidden>
+    <g transform="translate(200 384)">
+      <path className="up-frame" d="M-20-10L-8-28H12L20-10M-8-28L0-10H-20M0-10L12-28M10-34h7M-11-31h7" />
+      {[-20, 20].map((x) => (
+        <g key={x} transform={`translate(${x} -10)`}>
+          <g className="up-wheel">
+            <circle r="10" />
+            <path d="M-10 0h20M0-10v20" />
+          </g>
+        </g>
+      ))}
+      <path fill="var(--cloth-d)" d="M-9-32l12 1 4 11-6 9-3-1 4-8-4-5h-9z" />
+      <path fill="var(--cloth-a)" d="M-10-31l3-20q1-4 5-4t5 4l1 9 11 6-1 3-13-5-1 9z" />
+      <path fill="var(--skin)" d={dot(0, -61, 5.5)} />
+      <path fill="var(--hair)" d="M-6-61a6 6 0 0 1 12 0q-3-3.500-6-3t-6 3z" />
+      <path fill="var(--good-c)" d={box(-28, -30, 14, 10)} />
+    </g>
+  </svg>
+);

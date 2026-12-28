@@ -35,9 +35,24 @@ export function useTurning(pathname: string, top: RefObject<HTMLElement | null>)
 
   useEffect(() => {
     let passed: Event | null = null;
+    let here = entry();
+    let resting: ReturnType<typeof setTimeout> | undefined;
     const note = () => {
-      if (!isTurning) places.set(entry(), window.scrollY);
+      clearTimeout(resting);
+      resting = undefined;
+      if (isTurning) return;
+      here = entry();
+      places.set(here, window.scrollY);
       noteTop();
+    };
+    /* Asking how far down the page is makes the browser lay it out there and then, so it is asked
+       once the scrolling rests, or just before a tap or the back button takes the page away. */
+    const scrolled = () => {
+      clearTimeout(resting);
+      resting = setTimeout(note, 120);
+    };
+    const tapped = () => {
+      if (resting) note();
     };
     /* React changes the page at once, with no transition, when it is the browser's own event
        that asks for it, because the browser wants to scroll. So the scrolling is done here and
@@ -50,6 +65,12 @@ export function useTurning(pathname: string, top: RefObject<HTMLElement | null>)
       if (to === shown.current) {
         isTurning = isBack = false;
         return window.scrollTo({ top: places.get(entry()) ?? 0, behavior: "instant" });
+      }
+      if (resting) {
+        clearTimeout(resting);
+        resting = undefined;
+        places.set(here, window.scrollY);
+        noteTop();
       }
       isTurning = isBack = true;
       /* a swipe that the phone has already animated itself, or no wish for motion */
@@ -64,7 +85,8 @@ export function useTurning(pathname: string, top: RefObject<HTMLElement | null>)
 
     arrive();
     note();
-    window.addEventListener("scroll", note, { passive: true });
+    window.addEventListener("scroll", scrolled, { passive: true });
+    window.addEventListener("click", tapped, true);
     line().up11Turn = pressed;
     /* and behind the router, for a visitor who came from another page of this project: that small
        script has not run then, the page has already changed and only the place is left to find */
@@ -73,7 +95,9 @@ export function useTurning(pathname: string, top: RefObject<HTMLElement | null>)
     window.addEventListener("pageshow", arrive);
     return () => {
       leave();
-      window.removeEventListener("scroll", note);
+      clearTimeout(resting);
+      window.removeEventListener("scroll", scrolled);
+      window.removeEventListener("click", tapped, true);
       delete line().up11Turn;
       window.removeEventListener("popstate", pressed);
       window.removeEventListener("pagehide", leave);

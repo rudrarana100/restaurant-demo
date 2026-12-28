@@ -31,7 +31,7 @@ export function Entrances() {
     };
     watch();
     /* the photos further down, before anyone has scrolled to them */
-    const ahead = setTimeout(() => page.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach((photo) => (photo.loading = "eager")), 2500);
+    const ahead = setTimeout(() => page.querySelectorAll<HTMLImageElement>("img[loading=lazy]:not([data-sharp])").forEach((photo) => (photo.loading = "eager")), 2500);
     /* products come and go with the filter */
     const changes = new MutationObserver(watch);
     changes.observe(page, { childList: true, subtree: true });

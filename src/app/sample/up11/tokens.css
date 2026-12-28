@@ -80,9 +80,49 @@
   --font-body: var(--font-hanken), sans-serif;
 }
 
-/* ==================== four parts of the day ==================== */
+/* ==================== four parts of the day ====================
+   These stand on the places that show the hour, never on the whole site: a colour set there makes
+   the phone look through every element of the page each time the sky changes. */
 
-[data-part] {
+[data-site="up11"][data-part="morning"] {
+  background: var(--dawn);
+}
+[data-site="up11"][data-part="afternoon"] {
+  background: var(--paper);
+}
+[data-site="up11"][data-part="evening"] {
+  background: var(--wine);
+}
+[data-site="up11"][data-part="night"] {
+  background: var(--ink);
+}
+
+[data-part="morning"] :is(.up-top, .up-hero, .up-title, .up-one, .up-stage, .up-day-title, .up-clock, .up-scene, .up-slot-art) {
+  --hour: var(--dawn);
+  --on-hour: var(--ink);
+  --quiet-hour: var(--ink-3);
+  --sky: var(--peach);
+}
+[data-part="afternoon"] :is(.up-top, .up-hero, .up-title, .up-one, .up-stage, .up-day-title, .up-clock, .up-scene, .up-slot-art) {
+  --hour: var(--paper);
+  --on-hour: var(--ink);
+  --quiet-hour: var(--ink-3);
+  --sky: var(--amber);
+}
+[data-part="evening"] :is(.up-top, .up-hero, .up-title, .up-one, .up-stage, .up-day-title, .up-clock, .up-scene, .up-slot-art) {
+  --hour: var(--wine);
+  --on-hour: var(--paper);
+  --quiet-hour: #e3bfa9;
+  --sky: var(--red);
+}
+[data-part="night"] :is(.up-top, .up-hero, .up-title, .up-one, .up-stage, .up-day-title, .up-clock, .up-scene, .up-slot-art) {
+  --hour: var(--ink);
+  --on-hour: var(--paper);
+  --quiet-hour: var(--paper-3);
+  --sky: var(--pitch);
+}
+
+:is(.up-clock, .up-scene, .up-slot-art, .up-lights) {
   --iron: var(--ink);
   --hair: var(--ink);
   --skin: #a5683f;
@@ -108,11 +148,7 @@
   --shade-a: var(--red);
   --shade-b: var(--paper);
 }
-[data-part="morning"] {
-  --hour: var(--dawn);
-  --on-hour: var(--ink);
-  --quiet-hour: var(--ink-3);
-  --sky: var(--peach);
+[data-part="morning"] :is(.up-clock, .up-scene, .up-slot-art, .up-lights) {
   --far: #eab98a;
   --far-2: var(--peach);
   --wall: #fbf3e6;
@@ -132,11 +168,7 @@
   --knob: var(--amber);
   --knob-ink: var(--ink);
 }
-[data-part="afternoon"] {
-  --hour: var(--paper);
-  --on-hour: var(--ink);
-  --quiet-hour: var(--ink-3);
-  --sky: var(--amber);
+[data-part="afternoon"] :is(.up-clock, .up-scene, .up-slot-art, .up-lights) {
   --far: #e0952f;
   --far-2: var(--amber);
   --wall: #fbf3e6;
@@ -157,11 +189,7 @@
   --knob: var(--amber);
   --knob-ink: var(--ink);
 }
-[data-part="evening"] {
-  --hour: var(--wine);
-  --on-hour: var(--paper);
-  --quiet-hour: #e3bfa9;
-  --sky: var(--red);
+[data-part="evening"] :is(.up-clock, .up-scene, .up-slot-art, .up-lights) {
   --far: #8f101b;
   --far-2: var(--amber);
   --wall: #e9b48a;
@@ -187,11 +215,7 @@
   --knob: var(--amber);
   --knob-ink: var(--ink);
 }
-[data-part="night"] {
-  --hour: var(--ink);
-  --on-hour: var(--paper);
-  --quiet-hour: var(--paper-3);
-  --sky: var(--pitch);
+[data-part="night"] :is(.up-clock, .up-scene, .up-slot-art, .up-lights) {
   --far: #231714;
   --far-2: var(--pitch);
   --wall: #4a332b;

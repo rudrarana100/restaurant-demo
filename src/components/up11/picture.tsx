@@ -13,6 +13,8 @@ type Props = { photo: string; alt: string; width?: number; isBig?: boolean; isFi
    it comes from a list, and the sharp one over it. A photo that fails is asked for twice more:
    phones lose the connection for a second all the time. */
 const TRIES = 3;
+/* as wide as the sharpest phones can show; more only takes them longer to unpack */
+const SHARP = 1080;
 export function Picture({ photo, alt, width = 640, isBig, isFirst, className = "", wrap = 0 }: Props) {
   const [tries, setTries] = useState(0);
   const [isSharp, setIsSharp] = useState(false);
@@ -36,7 +38,7 @@ export function Picture({ photo, alt, width = 640, isBig, isFirst, className = "
             fetchPriority={isFirst ? "high" : "auto"}
             onError={() => setTimeout(() => setTries(tries + 1), tries === TRIES - 1 ? 0 : 1200)}
           />
-          {isSharp && <Image src={photoFile(photo, 1400)} alt="" fill unoptimized loading="eager" onError={(event) => (event.currentTarget.hidden = true)} />}
+          {isSharp && <Image src={photoFile(photo, SHARP)} alt="" fill unoptimized loading={isFirst ? "eager" : "lazy"} data-sharp="" onError={(event) => (event.currentTarget.hidden = true)} />}
         </>
       ) : (
         <span className="up-pic-name">{alt}</span>
@@ -51,7 +53,7 @@ export function Slot({ photo, show, wrap = 0, children }: { photo: string; show:
   return (
     <figure className="up-slot">
       {photo ? (
-        <Picture photo={photo} alt={isSample(photo) ? data.words.samplePhoto : show} width={1200} wrap={wrap} />
+        <Picture photo={photo} alt={isSample(photo) ? data.words.samplePhoto : show} width={SHARP} wrap={wrap} />
       ) : (
         children
       )}

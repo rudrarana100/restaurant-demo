@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useTurn } from "./hour";
-import { Street } from "./street";
+import { Ride, Street } from "./street";
 import { Wash } from "./wash";
 
 /* x, y and size, in three sets that twinkle in turn */
@@ -22,7 +22,7 @@ function Sky({ isLively }: { isLively?: boolean }) {
       {isLively && (
         <svg className="up-stars" viewBox="0 0 400 400" preserveAspectRatio="xMidYMin slice" aria-hidden>
           {STARS.map((set, i) => (
-            <g key={i} style={{ "--i": i } as React.CSSProperties}>
+            <g key={i} className="up-star" style={{ "--i": i } as React.CSSProperties}>
               {set.map(([x, y, r]) => (
                 <circle key={x} cx={x} cy={y} r={r} />
               ))}
@@ -45,6 +45,7 @@ export const Window = ({ isLively }: { isLively?: boolean }) => (
   <div className="up-window">
     <Sky isLively={isLively} />
     <Street isLively={isLively} />
+    {isLively && <Ride />}
   </div>
 );
 
@@ -53,5 +54,6 @@ export const Scene = () => (
   <div className="up-scene">
     <Sky isLively />
     <Street isLively isOpen />
+    <Ride />
   </div>
 );

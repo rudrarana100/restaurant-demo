@@ -73,11 +73,20 @@ const Carried = ({ children }: { children: React.ReactNode }) => (
   </ViewTransition>
 );
 
+/* on its own, so that a new minute renders these few words and not the clock beside them */
+function PocketTime() {
+  const minute = useMinute();
+  return (
+    <span data-now="time" suppressHydrationWarning>
+      {minute === null ? "24 hours" : timeText(minute)}
+    </span>
+  );
+}
+
 /* The same clock at pocket size, on top of every other page, and the way back to the big one.
    Beside it stands the time, or the words it is given. */
 export function ClockLink({ children }: { children?: React.ReactNode }) {
   const hand = useRef<HTMLDivElement>(null);
-  const minute = useMinute();
   useTurn(hand);
   return (
     <Link href={HOME} className="up-pocket">
@@ -95,9 +104,7 @@ export function ClockLink({ children }: { children?: React.ReactNode }) {
       <span>
         {children ?? (
           <>
-            <span data-now="time" suppressHydrationWarning>
-              {minute === null ? "24 hours" : timeText(minute)}
-            </span>
+            <PocketTime />
             <b>{data.words.shopOpen}</b>
           </>
         )}
